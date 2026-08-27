@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 2, 3, 3;
+    --foreground: 242, 244, 241;
+  }
+
+  html {
+    background-color: #020303;
+    color: #F2F4F1;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #020303;
+    color: #F2F4F1;
+    overflow-x: hidden;
+    selection-background-color: #00A8D6;
+    selection-color: #020303;
+  }
+
+  ::selection {
+    background-color: #00A8D6;
+    color: #020303;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020303;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #171A1A;
+  border-radius: 4px;
+  border: 1px solid #00A8D6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00A8D6;
+}
+
+/* Custom Glass & Stroke Utility Classes */
+.glass-panel {
+  background: rgba(13, 16, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(23, 26, 26, 0.9);
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #F2F4F1;
+  color: transparent;
+}
+
+.text-stroke-cyan {
+  -webkit-text-stroke: 1.5px #00A8D6;
+  color: transparent;
+}

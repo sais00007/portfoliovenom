@@ -125,7 +125,7 @@ export default function ServicesPhilosophy() {
   const IconComponent = selectedCap.icon;
 
   return (
-    <section id="services" className="py-28 relative border-b border-graphite/40 z-10 bg-obsidian/15 backdrop-blur-[1px]">
+    <section id="services" className="py-28 relative z-10 bg-obsidian/15 backdrop-blur-[1px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-28">
         
         {/* SECTION 1: RADIAL SKC HUB NODE VISUALIZATION (Matching Reference media_1787813472307.png) */}

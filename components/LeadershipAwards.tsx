@@ -43,7 +43,7 @@ const systemNodes = [
 
 export default function LeadershipAwards() {
   return (
-    <section id="awards" className="py-28 relative border-b border-graphite/40 z-10 bg-obsidian/15 backdrop-blur-[1px]">
+    <section id="awards" className="py-28 relative z-10 bg-obsidian/15 backdrop-blur-[1px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-28">
         
         {/* SECTION 1: 03 // LEADERSHIP THROUGH OWNERSHIP */}

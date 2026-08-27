@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 pb-20 md:pt-36 md:pb-24 flex items-center justify-center overflow-hidden border-b border-graphite/40 z-10 bg-transparent"
+      className="relative min-h-screen pt-28 pb-20 md:pt-36 md:pb-24 flex items-center justify-center overflow-hidden z-10 bg-transparent"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

@@ -54,7 +54,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 relative border-b border-graphite/40 overflow-hidden bg-obsidian/15 backdrop-blur-[1px] z-10">
+    <section id="contact" className="py-28 relative overflow-hidden bg-obsidian/15 backdrop-blur-[1px] z-10">
       
       {/* Background Cinematic Image Layer */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-30">

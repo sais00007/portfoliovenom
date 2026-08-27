@@ -93,7 +93,7 @@ export default function Contact() {
           
           {/* Left Column: Direct Channels (3 Cols) */}
           <div className="lg:col-span-3 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
-            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block border-b border-graphite pb-3">
+            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block pb-3">
               GET IN TOUCH
             </span>
 
@@ -138,7 +138,7 @@ export default function Contact() {
 
           {/* Center Column: Send Message Form (6 Cols) */}
           <div className="lg:col-span-6 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
-            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block border-b border-graphite pb-3">
+            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block pb-3">
               SEND MESSAGE
             </span>
 
@@ -216,7 +216,7 @@ export default function Contact() {
               <p className="font-sans text-xs text-symbiote-white leading-relaxed italic">
                 "{personalInfo.tagline}"
               </p>
-              <div className="pt-2 border-t border-graphite font-mono text-[10px] text-text-secondary">
+              <div className="pt-2 font-mono text-[10px] text-text-secondary">
                 — {personalInfo.name}
               </div>
             </div>

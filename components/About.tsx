@@ -6,7 +6,7 @@ import { Check, ShieldCheck, Target, Layers, Users, Zap } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="py-28 relative border-b border-white/10 bg-bio-dark">
+    <section id="about" className="py-28 relative bg-obsidian/15 backdrop-blur-[1px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         
         {/* Section Heading */}
@@ -36,7 +36,7 @@ export default function About() {
             <div className="p-8 md:p-10 rounded-3xl bg-card-dark border border-white/15 space-y-8 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-80 h-80 bg-accent-blue/5 rounded-full blur-3xl pointer-events-none" />
 
-              <h3 className="font-display text-3xl md:text-4xl text-white tracking-wide leading-tight uppercase border-b border-white/10 pb-6">
+              <h3 className="font-display text-3xl md:text-4xl text-white tracking-wide leading-tight uppercase pb-6">
                 ELIMINATING AMBIGUITY. <br />
                 <span className="text-accent-bright">ACCELERATING PRODUCT DELIVERY VELOCITY.</span>
               </h3>
@@ -54,7 +54,7 @@ export default function About() {
               </div>
 
               {/* Core Delivery Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
                 <div className="flex items-start gap-3.5">
                   <div className="p-2 rounded-lg bg-accent-blue/20 text-accent-bright mt-0.5 border border-accent-blue/40">
                     <Check className="w-5 h-5" />

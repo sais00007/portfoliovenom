@@ -34,7 +34,7 @@ export default function Gallery() {
           <span>08 // WORK ARCHIVE</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-graphite pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
           <div className="space-y-2">
             <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-symbiote-white tracking-tight uppercase leading-[0.85]">
               48 PROJECTS.<br />

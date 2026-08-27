@@ -98,7 +98,7 @@ export default function Skills() {
             transition={{ duration: 0.4 }}
             className="lg:col-span-5 rounded-3xl bg-card-dark/90 backdrop-blur-xl border border-graphite p-8 space-y-6 shadow-2xl"
           >
-            <div className="space-y-2 border-b border-graphite pb-4">
+            <div className="space-y-2 pb-4">
               <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
                 DOMAIN ECOSYSTEM // 0{selectedNodeIdx + 1}
               </span>

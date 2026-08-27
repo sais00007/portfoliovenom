@@ -82,9 +82,14 @@ export default function LoadingScreen({
               <p className="font-mono text-xs md:text-sm text-venom-cyan tracking-[0.3em] uppercase font-bold">
                 VENOM SYSTEM INITIALIZATION
               </p>
-              <p className="font-mono text-[10px] text-text-muted tracking-widest uppercase">
-                LOADING VISUAL SEQUENCE // FRAME {loadedFrames} / {totalFrames}
-              </p>
+              <div className="font-mono text-[10px] text-text-muted tracking-widest uppercase flex items-center justify-center gap-1.5">
+                <span>LOADING VISUAL SEQUENCE</span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="w-1 h-1 rounded-full bg-venom-cyan animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="w-1 h-1 rounded-full bg-venom-cyan animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="w-1 h-1 rounded-full bg-venom-cyan animate-bounce" style={{ animationDelay: "300ms" }} />
+                </span>
+              </div>
             </div>
 
             {/* Progress Bar & Real Numeric Indicator */}

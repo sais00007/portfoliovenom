@@ -163,7 +163,7 @@ export default function ServicesPhilosophy() {
 
               {/* TOOLKIT SNAPSHOT HUD Panel */}
               <div className="rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
-                <div className="flex items-center justify-between border-b border-graphite pb-3">
+                <div className="flex items-center justify-between pb-3">
                   <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
                     // TOOLKIT SNAPSHOT
                   </span>
@@ -186,7 +186,7 @@ export default function ServicesPhilosophy() {
             <div className="lg:col-span-8 rounded-3xl bg-card-dark/95 border border-graphite p-6 sm:p-8 space-y-8 shadow-2xl relative overflow-hidden">
               
               {/* Top Diagram Label */}
-              <div className="flex items-center justify-between border-b border-graphite pb-4">
+              <div className="flex items-center justify-between pb-4">
                 <span className="font-mono text-xs text-venom-cyan font-bold uppercase tracking-widest">
                   // SKC SYSTEM TOPOLOGY MAP
                 </span>
@@ -363,7 +363,7 @@ export default function ServicesPhilosophy() {
 
             {/* Far Right ANALYSIS METHODS HUD Panel (3 Cols) */}
             <div className="lg:col-span-3 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-graphite pb-3">
+              <div className="flex items-center justify-between pb-3">
                 <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
                   // ANALYSIS METHODS
                 </span>

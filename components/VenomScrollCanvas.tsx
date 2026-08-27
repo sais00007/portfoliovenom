@@ -78,15 +78,15 @@ export default function VenomScrollCanvas({
       let drawW: number, drawH: number, drawX: number, drawY: number;
 
       if (canvasRatio > imgRatio) {
-        drawW = width;
-        drawH = width / imgRatio;
-        drawX = 0;
-        drawY = (height - drawH) / 2;
+        drawW = width + 2;
+        drawH = (width / imgRatio) + 2;
+        drawX = -1;
+        drawY = ((height - (width / imgRatio)) / 2) - 1;
       } else {
-        drawH = height;
-        drawW = height * imgRatio;
-        drawX = (width - drawW) / 2;
-        drawY = 0;
+        drawH = height + 2;
+        drawW = (height * imgRatio) + 2;
+        drawX = ((width - (height * imgRatio)) / 2) - 1;
+        drawY = -1;
       }
 
       ctx.drawImage(img, drawX, drawY, drawW, drawH);

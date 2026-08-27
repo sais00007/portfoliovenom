@@ -30,9 +30,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-obsidian border-t border-white/10 py-16 pb-28 text-text-secondary relative">
+    <footer className="bg-obsidian/15 backdrop-blur-[1px] py-16 pb-28 text-text-secondary relative">
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 border-b border-white/10 pb-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12">
           {/* Brand Left */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -76,11 +76,6 @@ export default function Footer() {
             <span className="flex items-center gap-1.5 text-accent-bright">
               <span className="w-2 h-2 rounded-full bg-accent-bright animate-ping" />
               SYS.TIME: {time || "16:42:28 IST"}
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Shield className="w-3.5 h-3.5 text-accent-bright" />
-              VERCEL READY
             </span>
           </div>
         </div>

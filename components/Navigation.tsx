@@ -119,7 +119,7 @@ export default function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-30 lg:hidden bg-obsidian/95 backdrop-blur-2xl pt-28 px-6 pb-12 flex flex-col justify-between overflow-y-auto border-b border-graphite"
+            className="fixed inset-0 z-30 lg:hidden bg-obsidian/95 backdrop-blur-2xl pt-28 px-6 pb-12 flex flex-col justify-between overflow-y-auto"
           >
             <div className="space-y-6">
               <p className="font-mono text-xs text-venom-cyan tracking-widest uppercase font-bold">
@@ -147,7 +147,7 @@ export default function Navigation() {
               </div>
             </div>
 
-            <div className="pt-8 border-t border-graphite text-center">
+            <div className="pt-8 text-center">
               <p className="font-mono text-xs text-text-muted uppercase">
                 SAI KUMAR CHUKKA — HYDERABAD / REMOTE
               </p>

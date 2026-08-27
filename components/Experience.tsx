@@ -81,7 +81,7 @@ export default function Experience() {
               ))}
             </div>
 
-            <div className="pt-4 border-t border-graphite font-mono text-xs text-venom-cyan font-bold uppercase tracking-wider flex items-center gap-2">
+            <div className="pt-4 font-mono text-xs text-venom-cyan font-bold uppercase tracking-wider flex items-center gap-2">
               <Zap className="w-4 h-4" />
               <span>7+ YEARS OF GROWTH & IMPACT AT HIDDENBRAINS</span>
             </div>

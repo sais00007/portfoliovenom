@@ -16,7 +16,7 @@ const iconMap = {
 
 export default function CareerJourney() {
   return (
-    <section id="process" className="py-24 relative border-b border-white/5">
+    <section id="process" className="py-24 relative bg-obsidian/15 backdrop-blur-[1px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Section Header */}
         <div className="space-y-2 mb-16">
@@ -68,7 +68,7 @@ export default function CareerJourney() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/10 space-y-1.5">
+                <div className="pt-3 space-y-1.5">
                   <p className="font-mono text-[9px] text-text-muted uppercase tracking-wider">
                     OUTPUT ARTIFACTS
                   </p>

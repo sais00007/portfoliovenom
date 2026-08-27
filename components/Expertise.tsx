@@ -21,7 +21,7 @@ export default function Expertise() {
   const secondaryItems = expertiseData.filter((item) => item.id !== activeId);
 
   return (
-    <section id="expertise" className="py-28 relative border-b border-white/10 bg-obsidian">
+    <section id="expertise" className="py-28 relative bg-obsidian/15 backdrop-blur-[1px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         
         {/* Editorial Section Heading */}
@@ -82,7 +82,7 @@ export default function Expertise() {
             </div>
 
             {/* Core Deliverables Matrix */}
-            <div className="pt-8 border-t border-white/15 mt-8 relative z-10 space-y-4">
+            <div className="pt-8 mt-8 relative z-10 space-y-4">
               <p className="font-mono text-xs text-text-muted uppercase tracking-widest font-bold">
                 KEY FUNCTIONAL DELIVERABLES
               </p>

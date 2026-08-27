@@ -23,7 +23,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-graphite pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
               <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
@@ -133,7 +133,7 @@ export default function Projects() {
 
             <a
               href="#gallery"
-              className="inline-flex items-center gap-2 font-mono text-xs font-bold text-venom-cyan hover:text-symbiote-white uppercase tracking-widest transition-colors pt-4 border-t border-graphite w-full"
+              className="inline-flex items-center gap-2 font-mono text-xs font-bold text-venom-cyan hover:text-symbiote-white uppercase tracking-widest transition-colors pt-4 w-full"
             >
               <span>VIEW ALL →</span>
             </a>

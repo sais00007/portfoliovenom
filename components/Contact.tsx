@@ -1,0 +1,242 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { personalInfo } from "@/data/portfolioData";
+import { Mail, Linkedin, Download, Calendar, Send, CheckCircle2, AlertCircle, Loader2, Quote } from "lucide-react";
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState<"IDLE" | "SENDING" | "SENT" | "ERROR">("IDLE");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) {
+      setStatus("ERROR");
+      setErrorMessage("Please fill out all required fields.");
+      return;
+    }
+
+    setStatus("SENDING");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setStatus("SENT");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("ERROR");
+        setErrorMessage(data.error || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      setStatus("ERROR");
+      setErrorMessage("Network error. Please check your connection.");
+    }
+  };
+
+  return (
+    <section id="contact" className="py-28 relative overflow-hidden bg-obsidian/15 backdrop-blur-[1px] z-10">
+      
+      {/* Background Cinematic Image Layer */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
+        <Image
+          src="/images/contact_bg.jpg"
+          alt="Cinematic Symbiote Contact Background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center filter brightness-90 contrast-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/95" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 space-y-12">
+        
+        {/* Section Header */}
+        <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
+          <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
+          <span>09 // CONNECT</span>
+        </div>
+
+        {/* Closing Headline */}
+        <div className="space-y-0">
+          <h2 className="font-display font-bold text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] text-symbiote-white tracking-tight leading-[0.82] uppercase drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
+            LET'S BUILD <br />
+            SOMETHING <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-symbiote-white via-venom-cyan to-electric-blue">
+              TOGETHER.
+            </span>
+          </h2>
+        </div>
+
+        {/* 3-Column Layout (Matching Reference media_1787585083895.jpg) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: Direct Channels (3 Cols) */}
+          <div className="lg:col-span-3 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
+            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block pb-3">
+              GET IN TOUCH
+            </span>
+
+            <div className="space-y-3 font-mono text-xs">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="flex items-center gap-3 p-3 rounded-xl bg-bio-dark border border-graphite hover:border-venom-cyan text-symbiote-white hover:text-venom-cyan transition-all"
+              >
+                <Mail className="w-4 h-4 text-venom-cyan" />
+                <span>Email Me</span>
+              </a>
+
+              <a
+                href={personalInfo.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 p-3 rounded-xl bg-bio-dark border border-graphite hover:border-venom-cyan text-symbiote-white hover:text-venom-cyan transition-all"
+              >
+                <Linkedin className="w-4 h-4 text-venom-cyan" />
+                <span>LinkedIn Profile</span>
+              </a>
+
+              <a
+                href={personalInfo.socialLinks.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 p-3 rounded-xl bg-bio-dark border border-graphite hover:border-venom-cyan text-symbiote-white hover:text-venom-cyan transition-all"
+              >
+                <Download className="w-4 h-4 text-venom-cyan" />
+                <span>Download CV</span>
+              </a>
+
+              <a
+                href="#contact"
+                className="flex items-center gap-3 p-3 rounded-xl bg-bio-dark border border-graphite hover:border-venom-cyan text-symbiote-white hover:text-venom-cyan transition-all"
+              >
+                <Calendar className="w-4 h-4 text-venom-cyan" />
+                <span>Schedule a Call</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Center Column: Send Message Form (6 Cols) */}
+          <div className="lg:col-span-6 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
+            <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block pb-3">
+              SEND MESSAGE
+            </span>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your Name"
+                  className="px-4 py-3 rounded-xl bg-bio-dark border border-graphite text-symbiote-white font-sans text-xs focus:border-venom-cyan focus:outline-none transition-colors"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Your Email"
+                  className="px-4 py-3 rounded-xl bg-bio-dark border border-graphite text-symbiote-white font-sans text-xs focus:border-venom-cyan focus:outline-none transition-colors"
+                />
+              </div>
+
+              <textarea
+                name="message"
+                required
+                rows={3}
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Your Message"
+                className="w-full px-4 py-3 rounded-xl bg-bio-dark border border-graphite text-symbiote-white font-sans text-xs focus:border-venom-cyan focus:outline-none transition-colors resize-none"
+              />
+
+              {status === "ERROR" && (
+                <div className="p-3 rounded-xl bg-red-950/50 border border-red-500/50 flex items-center gap-2 text-red-200 font-mono text-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
+              {status === "SENT" && (
+                <div className="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/50 flex items-center gap-2 text-emerald-200 font-mono text-xs">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                  <span>Message sent successfully! I will respond promptly.</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "SENDING"}
+                data-cursor="SUBMIT"
+                className="w-full py-3.5 rounded-xl font-mono text-xs font-bold tracking-wider text-symbiote-white bg-gradient-to-r from-deep-blue via-electric-blue to-venom-cyan border border-venom-cyan/70 hover:brightness-110 transition-all shadow-[0_0_20px_rgba(0,168,214,0.5)] flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {status === "SENDING" ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-symbiote-white" />
+                    <span>SENDING MESSAGE...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>SEND MESSAGE</span>
+                    <Send className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+
+          {/* Right Column: Quote & Status Snapshot (3 Cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <div className="rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-3 shadow-xl">
+              <Quote className="w-6 h-6 text-venom-cyan opacity-80" />
+              <p className="font-sans text-xs text-symbiote-white leading-relaxed italic">
+                "{personalInfo.tagline}"
+              </p>
+              <div className="pt-2 font-mono text-[10px] text-text-secondary">
+                — {personalInfo.name}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-5 space-y-2 shadow-xl">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-mono text-[10px] text-symbiote-white font-bold uppercase tracking-wider">
+                  AVAILABILITY STATUS
+                </span>
+              </div>
+              <p className="font-mono text-[10px] text-text-secondary">
+                {personalInfo.status}
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}

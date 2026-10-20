@@ -173,7 +173,7 @@ export default function ServicesPhilosophy() {
                   {toolkitList.map((tool, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2.5 py-1 rounded bg-bio-dark border border-graphite text-symbiote-white hover:text-venom-cyan hover:border-venom-cyan/60 transition-colors"
+                      className="px-2.5 py-1 rounded bg-bio-dark border border-graphite text-symbiote-white hover:text-venom-cyan hover:border-venom-cyan/70 hover:shadow-[0_0_10px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-200 cursor-default"
                     >
                       {tool}
                     </span>
@@ -324,61 +324,97 @@ export default function ServicesPhilosophy() {
 
         </div>
 
-        {/* SECTION 2: 02 // APPROACH (Matching Reference media_1787585083895.jpg) */}
+        {/* SECTION 2: 02 // APPROACH (HOW I BRIDGE BUSINESS & TECHNOLOGY) */}
         <div className="space-y-10">
           
-          {/* Section Header */}
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
-            <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
-            <span>02 // APPROACH</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Section Header & Analysis Methods Integrated Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             
-            {/* Left Title */}
-            <div className="lg:col-span-3 space-y-2">
+            {/* Left Headline Area (7 Cols) */}
+            <div className="lg:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
+                <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
+                <span>02 // APPROACH</span>
+              </div>
               <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-symbiote-white tracking-tight uppercase leading-[0.85]">
                 HOW I BRIDGE<br />
-                BUSINESS &<br />
-                TECHNOLOGY
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-symbiote-white via-venom-cyan to-electric-blue">
+                  BUSINESS & TECHNOLOGY
+                </span>
               </h2>
+              <p className="font-sans text-xs sm:text-sm text-text-secondary max-w-xl leading-relaxed pt-1">
+                A structured, end-to-end delivery framework turning strategic discovery into scalable solutions and measurable business impact.
+              </p>
             </div>
 
-            {/* Center Horizontal Process Pipeline (6 Cols) */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {processSteps.map((step, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-card-dark/90 border border-graphite hover:border-venom-cyan/70 transition-all space-y-2">
-                  <div className="font-mono text-xs text-venom-cyan font-bold">
-                    {step.step}
-                  </div>
-                  <h4 className="font-display text-sm text-symbiote-white font-bold leading-tight">
-                    {step.title}
-                  </h4>
-                  <p className="font-sans text-[10px] text-text-secondary leading-normal">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Far Right ANALYSIS METHODS HUD Panel (3 Cols) */}
-            <div className="lg:col-span-3 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-6 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3">
+            {/* Right Integrated Analysis Methods HUD Panel (5 Cols) */}
+            <div className="lg:col-span-5 rounded-2xl bg-card-dark/85 backdrop-blur-xl border border-graphite p-5 space-y-3.5 shadow-xl hover:border-venom-cyan/50 transition-all duration-300">
+              <div className="flex items-center justify-between border-b border-graphite/60 pb-2.5">
                 <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
                   // ANALYSIS METHODS
                 </span>
+                <span className="font-mono text-[10px] text-text-muted uppercase">
+                  STRATEGIC TOOLKIT
+                </span>
               </div>
 
-              <ul className="space-y-2.5 font-mono text-xs">
+              <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
                 {analysisMethods.map((method, mIdx) => (
-                  <li key={mIdx} className="flex items-center gap-2 text-symbiote-white hover:text-venom-cyan transition-colors">
-                    <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan" />
-                    <span>{method}</span>
-                  </li>
+                  <div
+                    key={mIdx}
+                    className="flex items-center gap-2 p-2.5 rounded-xl bg-bio-dark/70 border border-graphite/60 text-symbiote-white hover:text-venom-cyan hover:border-venom-cyan/60 hover:bg-deep-blue/20 transition-all duration-200 cursor-default"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan shrink-0 shadow-[0_0_6px_#00A8D6]" />
+                    <span className="truncate font-semibold">{method}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
+          </div>
+
+          {/* Connected 6-Stage Process Workflow Pipeline (Full 12 Cols) */}
+          <div className="relative pt-2">
+            
+            {/* Subtle Horizontal Sequence Track (Desktop visible) */}
+            <div className="hidden lg:block absolute top-[2.4rem] left-8 right-8 h-[2px] bg-gradient-to-r from-deep-blue via-venom-cyan/50 to-deep-blue/40 z-0 pointer-events-none" />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 relative z-10">
+              {processSteps.map((step, idx) => {
+                const isLast = idx === processSteps.length - 1;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-30px" }}
+                    transition={{ duration: 0.45, delay: idx * 0.07 }}
+                    className="rounded-2xl bg-card-dark/90 backdrop-blur-xl border border-graphite hover:border-venom-cyan/80 hover:shadow-[0_12px_30px_rgba(0,168,214,0.2)] hover:-translate-y-1.5 transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between space-y-4 group min-h-[175px]"
+                  >
+                    {/* Top Row: Number Badge & Sequence Flow Indicator */}
+                    <div className="flex items-center justify-between relative z-10">
+                      <div className="w-8 h-8 rounded-xl bg-obsidian border border-venom-cyan/50 flex items-center justify-center font-mono text-xs font-bold text-venom-cyan shadow-[0_0_10px_rgba(0,168,214,0.3)] group-hover:border-venom-cyan group-hover:shadow-[0_0_15px_rgba(0,168,214,0.5)] transition-all">
+                        {step.step}
+                      </div>
+
+                      {!isLast && (
+                        <ArrowRight className="hidden lg:block w-3.5 h-3.5 text-venom-cyan/40 group-hover:text-venom-cyan group-hover:translate-x-0.5 transition-all" />
+                      )}
+                    </div>
+
+                    {/* Stage Details */}
+                    <div className="space-y-1.5 flex-1 flex flex-col justify-end">
+                      <h4 className="font-display text-lg text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight">
+                        {step.title}
+                      </h4>
+                      <p className="font-sans text-xs text-text-secondary leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
 
         </div>

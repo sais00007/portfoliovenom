@@ -63,7 +63,7 @@ export default function Projects() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   onClick={() => setSelectedProject(project)}
                   data-cursor="VIEW"
-                  className="rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite overflow-hidden cursor-pointer hover:border-venom-cyan/90 transition-all duration-400 shadow-xl group flex flex-col justify-between"
+                  className="rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-graphite overflow-hidden cursor-pointer hover:border-venom-cyan/90 hover:shadow-[0_12px_35px_rgba(0,168,214,0.22)] hover:-translate-y-1.5 transition-all duration-300 shadow-xl group flex flex-col justify-between"
                 >
                   {/* Image Container */}
                   <div className="relative aspect-[16/9] w-full bg-obsidian overflow-hidden border-b border-graphite">

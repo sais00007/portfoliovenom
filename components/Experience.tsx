@@ -49,7 +49,7 @@ export default function Experience() {
           </div>
 
           {/* Right Column: Vertical HUD Timeline Box (7 Cols) (Matching Reference media_1787585083895.jpg) */}
-          <div className="lg:col-span-7 rounded-3xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-8 space-y-8 shadow-2xl">
+          <div className="lg:col-span-7 rounded-3xl bg-card-dark/95 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_15px_40px_rgba(0,168,214,0.15)] transition-all duration-300 p-8 space-y-8 shadow-2xl">
             
             <div className="space-y-6 relative pl-6 border-l-2 border-venom-cyan/40">
               {timelineEntries.map((entry, idx) => (

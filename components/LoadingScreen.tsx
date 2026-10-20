@@ -3,31 +3,54 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export default function LoadingScreen() {
+interface LoadingScreenProps {
+  loadedFrames?: number;
+  totalFrames?: number;
+  isReady?: boolean;
+}
+
+export default function LoadingScreen({
+  loadedFrames,
+  totalFrames = 300,
+  isReady = false,
+}: LoadingScreenProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Quick, smooth progress animation
+    // If real frame loading progress is provided
+    if (loadedFrames !== undefined && totalFrames > 0) {
+      const realPct = Math.min(100, Math.round((loadedFrames / totalFrames) * 100));
+      setProgress((prev) => Math.max(prev, realPct));
+
+      if (realPct >= 100 || isReady) {
+        const t = setTimeout(() => setIsLoading(false), 300);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [loadedFrames, totalFrames, isReady]);
+
+  useEffect(() => {
+    // Synthetic smooth initial progress timer so loader starts moving immediately
     const startTime = Date.now();
-    const duration = 700; // 700ms total loading sequence
+    const duration = 800; // max 800ms
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
+      setProgress((prev) => Math.max(prev, pct));
 
       if (pct >= 100) {
         clearInterval(interval);
         setTimeout(() => setIsLoading(false), 250);
       }
-    }, 30);
+    }, 40);
 
-    // Guaranteed failsafe timeout - never stay stuck
+    // Guaranteed failsafe timeout - never gets stuck
     const safetyTimeout = setTimeout(() => {
       setProgress(100);
       setIsLoading(false);
-    }, 1000);
+    }, 1200);
 
     return () => {
       clearInterval(interval);
@@ -96,7 +119,7 @@ export default function LoadingScreen() {
               </div>
               <div className="flex justify-between items-center font-mono text-[11px] text-text-secondary px-1">
                 <span className="text-venom-cyan">
-                  {progress < 100 ? "INITIALIZING..." : "READY"}
+                  {progress < 100 ? "INITIALIZING ASSETS..." : "SYSTEM READY"}
                 </span>
                 <span className="font-bold text-symbiote-white">{progress}%</span>
               </div>

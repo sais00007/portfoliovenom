@@ -28,7 +28,7 @@ export default function SocialDock() {
       transition={{ delay: 0.8, duration: 0.6 }}
       className="fixed left-4 sm:left-6 top-1/2 -translate-y-1/2 z-40"
     >
-      <div className="flex flex-col items-center gap-3 bg-card-dark/85 backdrop-blur-2xl border border-white/15 px-2.5 py-4 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.8)] hover:border-accent-bright/50 transition-all">
+      <div className="flex flex-col items-center gap-3 bg-card-dark/85 backdrop-blur-2xl border border-white/15 px-2.5 py-4 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.85)] hover:border-venom-cyan/50 transition-all duration-300">
         {dockLinks.map((link) => {
           const IconComponent = link.icon;
           return (
@@ -39,12 +39,12 @@ export default function SocialDock() {
               rel={link.external ? "noopener noreferrer" : undefined}
               onClick={(e) => scrollToContact(e, link.href)}
               aria-label={link.label}
-              className="relative group p-2.5 rounded-full bg-elevated-dark border border-white/10 text-text-primary hover:text-accent-bright hover:border-accent-bright/50 hover:bg-accent-blue/20 transition-all shadow-md"
+              className="relative group p-2.5 rounded-full bg-elevated-dark border border-white/10 text-text-primary hover:text-venom-cyan hover:border-venom-cyan/70 hover:bg-deep-blue/40 transition-all duration-200 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
             >
-              <IconComponent className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:scale-110" />
+              <IconComponent className="w-4 h-4 md:w-5 md:h-5 transition-transform duration-200 group-hover:scale-110" />
 
               {/* Hover Tooltip (Pops out to the right) */}
-              <span className="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-obsidian border border-accent-bright/40 font-mono text-[10px] text-text-primary opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
+              <span className="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-obsidian border border-venom-cyan/40 font-mono text-[10px] text-text-primary font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap shadow-xl">
                 {link.label}
               </span>
             </a>

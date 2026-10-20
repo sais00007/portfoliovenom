@@ -64,7 +64,7 @@ export default function Gallery() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="p-6 rounded-2xl bg-card-dark/95 border border-graphite space-y-1 text-center hover:border-venom-cyan/60 transition-all shadow-xl"
+              className="p-6 rounded-2xl bg-card-dark/95 border border-graphite space-y-1 text-center hover:border-venom-cyan/70 hover:shadow-[0_10px_30px_rgba(0,168,214,0.2)] hover:-translate-y-1 transition-all duration-300 shadow-xl"
             >
               <div className="font-display text-4xl sm:text-5xl text-symbiote-white font-extrabold tracking-wide">
                 {stat.value}

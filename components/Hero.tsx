@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import { ArrowRight, Download, ChevronDown, Sparkles } from "lucide-react";
 import PhysicsLanyardCard from "./PhysicsLanyardCard";
+import KineticTicker from "./KineticTicker";
 
 export default function Hero() {
   const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -19,9 +20,9 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 pb-20 md:pt-36 md:pb-24 flex items-center justify-center overflow-hidden z-10 bg-transparent"
+      className="relative min-h-screen pt-24 pb-0 md:pt-28 flex flex-col justify-between overflow-hidden z-10 bg-transparent"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10 my-auto py-6 sm:py-8 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* LEFT COLUMN: Editorial Typography & CTAs (Matching Reference media_1787585083895.jpg) */}
@@ -40,11 +41,30 @@ export default function Hero() {
             {/* Oversized Display Name (Level 1 Display) */}
             <div className="space-y-0">
               <h1 className="font-display font-bold text-[4.5rem] sm:text-[6rem] md:text-[7.5rem] lg:text-[9rem] leading-[0.82] tracking-tight uppercase text-symbiote-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
-                SAI<br />
-                KUMAR<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-symbiote-white via-venom-cyan to-electric-blue">
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="block"
+                >
+                  SAI
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="block"
+                >
+                  KUMAR
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="block text-transparent bg-clip-text bg-gradient-to-r from-symbiote-white via-venom-cyan to-electric-blue"
+                >
                   CHUKKA
-                </span>
+                </motion.span>
               </h1>
             </div>
 
@@ -111,13 +131,23 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2 }}
             className="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-center space-y-6"
           >
+            {/* Outlined Oversized Name Backdrop (Subordinate behind portrait card in established layering) */}
+            <div
+              className="absolute -top-12 sm:-top-16 lg:-top-20 right-0 lg:-right-4 select-none pointer-events-none z-0 overflow-hidden max-w-full opacity-20 sm:opacity-25"
+              aria-hidden="true"
+            >
+              <span className="font-display font-extrabold text-[5.5rem] sm:text-[8rem] lg:text-[11.5rem] tracking-tighter uppercase leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(0,168,214,0.35)] block whitespace-nowrap">
+                CHUKKAJI
+              </span>
+            </div>
+
             {/* Hanging Physics Lanyard ID Card */}
             <PhysicsLanyardCard />
 
             {/* Vertical Stats Stack (Matching Reference media_1787585083895.jpg) */}
-            <div className="w-full max-w-xs space-y-4 pt-2 text-right">
+            <div className="w-full max-w-xs space-y-4 pt-2 text-right relative z-10">
               {/* Stat 1: 7+ */}
-              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 transition-all space-y-1">
+              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
                 <div className="font-display text-4xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-end gap-1">
                   <span className="text-venom-cyan">7+</span>
                 </div>
@@ -128,7 +158,7 @@ export default function Hero() {
               </div>
 
               {/* Stat 2: 48+ */}
-              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 transition-all space-y-1">
+              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
                 <div className="font-display text-4xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-end gap-1">
                   <span className="text-venom-cyan">48+</span>
                 </div>
@@ -139,7 +169,7 @@ export default function Hero() {
               </div>
 
               {/* Stat 3: BA -> PM */}
-              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 transition-all space-y-1">
+              <div className="p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
                 <div className="font-display text-3xl text-venom-cyan font-extrabold tracking-wide">
                   BA → PM
                 </div>
@@ -153,6 +183,11 @@ export default function Hero() {
           </motion.div>
 
         </div>
+      </div>
+
+      {/* Slim Integrated Hero Bottom Ticker Band (Visible within initial desktop viewport) */}
+      <div className="w-full relative z-20 mt-auto">
+        <KineticTicker />
       </div>
     </section>
   );

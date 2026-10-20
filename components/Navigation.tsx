@@ -17,11 +17,20 @@ const navItems = [
 export default function Navigation() {
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
+      setHasScrolled(window.scrollY > 30);
+
       const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 250;
+      const scrollPosition = window.scrollY + 280;
+
+      // If at top, highlight hero
+      if (window.scrollY < 200) {
+        setActiveSection("hero");
+        return;
+      }
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -32,7 +41,8 @@ export default function Navigation() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -49,20 +59,26 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop Floating Centered Header Navbar Pill */}
-      <header className="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-5 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-5 pointer-events-none transition-all duration-300">
         <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
           
           {/* Header Outer Pill Box */}
-          <div className="w-full flex items-center justify-between bg-bio-dark/90 backdrop-blur-2xl border border-graphite rounded-full px-5 py-2.5 shadow-[0_10px_35px_rgba(0,0,0,0.95)]">
+          <div
+            className={`w-full flex items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 ${
+              hasScrolled
+                ? "bg-bio-dark/95 backdrop-blur-2xl border border-graphite/90 shadow-[0_12px_40px_rgba(0,0,0,0.98)]"
+                : "bg-bio-dark/80 backdrop-blur-xl border border-graphite/60 shadow-[0_10px_35px_rgba(0,0,0,0.9)]"
+            }`}
+          >
             
             {/* Left Brand Identifier */}
             <a
               href="#hero"
               onClick={(e) => scrollToSection(e, "#hero")}
               data-cursor="HOME"
-              className="flex items-center gap-3 group cursor-pointer"
+              className="flex items-center gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan rounded-full p-1 -m-1"
             >
-              <div className="w-7 h-7 rounded-full bg-deep-blue/50 border border-venom-cyan/70 flex items-center justify-center text-symbiote-white shadow-[0_0_12px_rgba(0,168,214,0.4)]">
+              <div className="w-7 h-7 rounded-full bg-deep-blue/50 border border-venom-cyan/70 flex items-center justify-center text-symbiote-white shadow-[0_0_12px_rgba(0,168,214,0.4)] group-hover:shadow-[0_0_18px_rgba(0,168,214,0.7)] group-hover:border-venom-cyan transition-all">
                 <Terminal className="w-3.5 h-3.5 text-venom-cyan" />
               </div>
               <div className="flex items-center gap-2">
@@ -77,7 +93,7 @@ export default function Navigation() {
             </a>
 
             {/* Desktop Navigation Section Links */}
-            <nav className="hidden lg:flex items-center gap-1.5">
+            <nav className="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
               {navItems.map((item) => {
                 const isActive = activeSection === item.href.substring(1);
                 return (
@@ -86,13 +102,20 @@ export default function Navigation() {
                     href={item.href}
                     onClick={(e) => scrollToSection(e, item.href)}
                     data-cursor="NAV"
-                    className={`relative px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-widest uppercase transition-all rounded-full ${
+                    className={`relative px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-widest uppercase transition-all rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan ${
                       isActive
-                        ? "text-symbiote-white bg-card-dark border border-venom-cyan/80 shadow-[0_0_15px_rgba(0,168,214,0.6)]"
+                        ? "text-symbiote-white"
                         : "text-text-secondary hover:text-symbiote-white hover:bg-white/5"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNavPill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-card-dark border border-venom-cyan/80 shadow-[0_0_15px_rgba(0,168,214,0.5)] z-0"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
                   </a>
                 );
               })}
@@ -102,7 +125,8 @@ export default function Navigation() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
-              className="lg:hidden p-2 rounded-full bg-card-dark border border-graphite text-symbiote-white hover:border-venom-cyan transition-colors"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-full bg-card-dark border border-graphite text-symbiote-white hover:border-venom-cyan transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -118,7 +142,7 @@ export default function Navigation() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             className="fixed inset-0 z-30 lg:hidden bg-obsidian/95 backdrop-blur-2xl pt-28 px-6 pb-12 flex flex-col justify-between overflow-y-auto"
           >
             <div className="space-y-6">
@@ -133,10 +157,10 @@ export default function Navigation() {
                       key={item.href}
                       href={item.href}
                       onClick={(e) => scrollToSection(e, item.href)}
-                      className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${
+                      className={`flex items-center justify-between p-4 rounded-2xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan ${
                         isActive
                           ? "bg-card-dark border-venom-cyan text-symbiote-white font-bold shadow-lg"
-                          : "bg-card-dark/60 border-graphite text-text-secondary"
+                          : "bg-card-dark/60 border-graphite text-text-secondary hover:text-symbiote-white"
                       }`}
                     >
                       <span className="font-display text-2xl tracking-wider">{item.label}</span>

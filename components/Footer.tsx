@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Terminal, Shield } from "lucide-react";
+import { ArrowUp, Terminal } from "lucide-react";
 
 export default function Footer() {
   const [time, setTime] = useState("");
@@ -31,24 +31,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-obsidian border-t border-graphite py-16 pb-28 text-text-secondary relative z-10">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 border-b border-graphite pb-12">
+    <footer className="bg-obsidian border-t border-graphite py-12 sm:py-16 pb-24 sm:pb-28 xl:pb-16 text-text-secondary relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-8 sm:space-y-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8 border-b border-graphite pb-8 sm:pb-12">
           {/* Brand Left */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Terminal className="w-5 h-5 text-venom-cyan" />
-              <span className="font-display text-2xl text-symbiote-white tracking-wide font-bold">
+              <Terminal className="w-5 h-5 text-venom-cyan shrink-0" />
+              <span className="font-display text-xl sm:text-2xl text-symbiote-white tracking-wide font-bold">
                 SAI KUMAR CHUKKA
               </span>
             </div>
-            <p className="font-mono text-xs text-text-muted">
+            <p className="font-mono text-[11px] sm:text-xs text-text-muted leading-relaxed">
               ASSOCIATE PROJECT MANAGER • BUSINESS ANALYST | PRODUCT & TECH
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-wrap items-center gap-6 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs">
             <a href="#services" className="hover:text-venom-cyan transition-colors">Services</a>
             <a href="#projects" className="hover:text-venom-cyan transition-colors">Projects</a>
             <a href="#awards" className="hover:text-venom-cyan transition-colors">Leadership</a>
@@ -74,15 +74,10 @@ export default function Footer() {
             © 2026 SAI KUMAR CHUKKA. ALL RIGHTS RESERVED.
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="flex items-center gap-1.5 text-venom-cyan" suppressHydrationWarning>
               <span className="w-2 h-2 rounded-full bg-venom-cyan animate-pulse" />
               SYS.TIME: {mounted && time ? time : "LIVE"}
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Shield className="w-3.5 h-3.5 text-venom-cyan" />
-              VERCEL READY
             </span>
           </div>
         </div>

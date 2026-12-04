@@ -31,7 +31,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-obsidian text-text-primary overflow-x-hidden selection:bg-accent-blue selection:text-white">
+    <main className="relative min-h-screen bg-obsidian text-text-primary overflow-x-hidden selection:bg-accent-blue selection:text-white xl:pl-16 2xl:pl-0">
       {/* Dynamic Custom Symbiote Cursor */}
       <CustomCursor />
 

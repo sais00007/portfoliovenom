@@ -46,6 +46,17 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
@@ -59,12 +70,12 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop Floating Centered Header Navbar Pill */}
-      <header className="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-5 pointer-events-none transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 md:px-8 py-3 sm:py-5 pointer-events-none transition-all duration-300">
         <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
           
           {/* Header Outer Pill Box */}
           <div
-            className={`w-full flex items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 ${
+            className={`w-full flex items-center justify-between rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 transition-all duration-300 ${
               hasScrolled
                 ? "bg-bio-dark/95 backdrop-blur-2xl border border-graphite/90 shadow-[0_12px_40px_rgba(0,0,0,0.98)]"
                 : "bg-bio-dark/80 backdrop-blur-xl border border-graphite/60 shadow-[0_10px_35px_rgba(0,0,0,0.9)]"
@@ -76,17 +87,17 @@ export default function Navigation() {
               href="#hero"
               onClick={(e) => scrollToSection(e, "#hero")}
               data-cursor="HOME"
-              className="flex items-center gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan rounded-full p-1 -m-1"
+              className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan rounded-full p-1 -m-1 min-w-0"
             >
-              <div className="w-7 h-7 rounded-full bg-deep-blue/50 border border-venom-cyan/70 flex items-center justify-center text-symbiote-white shadow-[0_0_12px_rgba(0,168,214,0.4)] group-hover:shadow-[0_0_18px_rgba(0,168,214,0.7)] group-hover:border-venom-cyan transition-all">
+              <div className="w-7 h-7 rounded-full bg-deep-blue/50 border border-venom-cyan/70 flex items-center justify-center text-symbiote-white shadow-[0_0_12px_rgba(0,168,214,0.4)] group-hover:shadow-[0_0_18px_rgba(0,168,214,0.7)] group-hover:border-venom-cyan transition-all shrink-0">
                 <Terminal className="w-3.5 h-3.5 text-venom-cyan" />
               </div>
-              <div className="flex items-center gap-2">
-                <span className="font-display tracking-widest text-sm text-symbiote-white font-bold uppercase group-hover:text-venom-cyan transition-colors">
+              <div className="flex items-center gap-2 truncate">
+                <span className="font-display tracking-widest text-xs sm:text-sm text-symbiote-white font-bold uppercase group-hover:text-venom-cyan transition-colors truncate">
                   SAI KUMAR CHUKKA
                 </span>
-                <span className="text-symbiote-white/30 text-xs font-mono">/</span>
-                <span className="font-mono text-[10px] text-venom-cyan font-bold uppercase tracking-wider hidden sm:inline-block">
+                <span className="text-symbiote-white/30 text-xs font-mono hidden sm:inline-block">/</span>
+                <span className="font-mono text-[10px] text-venom-cyan font-bold uppercase tracking-wider hidden sm:inline-block whitespace-nowrap">
                   ASSOCIATE PM & BA
                 </span>
               </div>
@@ -143,7 +154,7 @@ export default function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 lg:hidden bg-obsidian/95 backdrop-blur-2xl pt-28 px-6 pb-12 flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 z-[45] lg:hidden bg-obsidian/95 backdrop-blur-2xl pt-24 sm:pt-28 px-4 sm:px-6 pb-24 flex flex-col justify-between overflow-y-auto"
           >
             <div className="space-y-6">
               <p className="font-mono text-xs text-venom-cyan tracking-widest uppercase font-bold">

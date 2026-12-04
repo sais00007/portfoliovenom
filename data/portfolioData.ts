@@ -3,6 +3,8 @@ export interface Project {
   number: string;
   title: string;
   category: string;
+  industry: string;
+  platform: string;
   featured: boolean;
   tagline: string;
   overview: string;
@@ -83,7 +85,6 @@ I work at the intersection of business needs, product thinking and technology. W
   },
   heroStats: [
     { label: "EXPERIENCE AT HIDDENBRAINS", value: "7+ YRS", detail: "Joined Jan 2, 2019" },
-    { label: "PROJECTS DELIVERED", value: "48", detail: "Across Diverse Domains" },
     { label: "CAREER EVOLUTION", value: "BA → PM", detail: "Cross-Functional Ownership" },
     { label: "QUALITY STANDARD", value: "UAT QA", detail: "End-to-End Release Success" },
   ],
@@ -110,28 +111,24 @@ I work at the intersection of business needs, product thinking and technology. W
   ],
   workingPrinciples: [
     {
-      title: "OWNERSHIP OVER EXCUSES",
-      description: "Take responsibility when something needs to move."
+      title: "PROBLEM BEFORE SOLUTION",
+      description: "Understand the actual business problem, constraints, and operational context before proposing a solution."
     },
     {
-      title: "CLARITY OVER ASSUMPTIONS",
-      description: "Ask questions before making assumptions."
+      title: "AMBIGUITY TO STRUCTURE",
+      description: "Ask the right questions early and translate unclear discussions into structured, actionable requirements."
     },
     {
-      title: "SOLUTIONS OVER PROBLEMS",
-      description: "Focus on what can be done next."
+      title: "CROSS-FUNCTIONAL ALIGNMENT",
+      description: "Align business stakeholders, UI/UX design, engineering, and QA teams around a shared scope."
     },
     {
-      title: "COLLABORATION OVER SILOS",
-      description: "Bring business, product, design, engineering and QA together."
+      title: "OBJECTIVE-LED VALIDATION",
+      description: "Validate delivered workflows and UAT criteria directly against the original business objectives."
     },
     {
-      title: "LEARNING OVER COMFORT",
-      description: "Keep expanding skills and understanding."
-    },
-    {
-      title: "AI AS AN ACCELERATOR",
-      description: "Use AI to improve thinking and productivity, not replace human judgment."
+      title: "USABLE, MAINTAINABLE OUTCOMES",
+      description: "Focus on practical solutions that remain reliable, maintainable, and valuable beyond launch."
     }
   ]
 };
@@ -190,6 +187,8 @@ export const projectsData: Project[] = [
     number: "01",
     title: "MOBILITY BUDGET MANAGEMENT",
     category: "PRODUCT OWNERSHIP / LONG-TERM DELIVERY",
+    industry: "FinTech & Mobility",
+    platform: "Web & Mobile",
     featured: true,
     tagline: "Sustained product ownership spanning ~2 years across complex business rules, reporting, and multi-stakeholder delivery.",
     overview: "Provided end-to-end business analysis, project management, QA, client communication, and release support for an enterprise mobility budget platform.",
@@ -225,6 +224,8 @@ export const projectsData: Project[] = [
     number: "02",
     title: "FADEOUT",
     category: "END-TO-END OWNERSHIP / BA / PM / QA",
+    industry: "Digital Product",
+    platform: "Web & Mobile",
     featured: true,
     tagline: "Independent ownership across requirements, QA, development coordination, and client communication.",
     overview: "Took full cross-functional ownership of the project lifecycle, leading requirements discovery, sprint tracking, quality assurance, and direct client updates.",
@@ -259,6 +260,8 @@ export const projectsData: Project[] = [
     number: "03",
     title: "SPINECLOUD IQ",
     category: "AI / PRODUCT / UX / SRS PREPARATION",
+    industry: "AI & Enterprise",
+    platform: "Web Application",
     featured: true,
     tagline: "Improving UI/UX alignment with HiddenBrains standards and preparing SRS/FRD specifications for two entities.",
     overview: "Supported an existing AI initiative by refining user experience patterns and drafting comprehensive system requirement specifications for multi-entity deployment.",
@@ -293,6 +296,8 @@ export const projectsData: Project[] = [
     number: "04",
     title: "OMZAIRA",
     category: "PROJECT RECOVERY & STABILIZATION",
+    industry: "E-Commerce & Web",
+    platform: "Web Application",
     featured: true,
     tagline: "Rapid recovery of a delayed project, stabilizing execution and delivery within 1 month.",
     overview: "Joined an ongoing delayed project to diagnose bottlenecks, realign development tasks, stabilize client communication, and return the project to target velocity.",
@@ -327,6 +332,8 @@ export const projectsData: Project[] = [
     number: "05",
     title: "MOODFUL",
     category: "CROSS-FUNCTIONAL DELIVERY / PM TRANSITIONS",
+    industry: "Consumer Wellness",
+    platform: "Web & Mobile",
     featured: false,
     tagline: "Sustained involvement through multiple PM transitions, expanding scope across BA, QA, and delivery.",
     overview: "Maintained continuity on a long-running project across multiple PM transitions and client challenges, expanding involvement to drive the project toward go-live.",
@@ -354,13 +361,15 @@ export const projectsData: Project[] = [
       { label: "Release Status", value: "Go-Live Ready" }
     ],
     technologies: ["Jira", "Confluence", "Postman", "QA Test Suites"],
-    image: "https://images.unsplash.com/photo-1556742049-0a67daf4005a?q=80&w=1200&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop"
   },
   {
     id: "abs-asian-bulk-sacks",
     number: "06",
     title: "ABS / ASIAN BULK SACKS",
     category: "DISCOVERY & SOLUTION DEFINITION",
+    industry: "Manufacturing & ERP",
+    platform: "Enterprise Systems",
     featured: false,
     tagline: "Discovery phase analysis mapping complex industrial business and system landscape flows.",
     overview: "Joined during the initial discovery phase to analyze the client's manufacturing business operations, system landscape, and functional flows for future build phases.",
@@ -395,6 +404,8 @@ export const projectsData: Project[] = [
     number: "07",
     title: "HOGAN",
     category: "OWNERSHIP UNDER PRESSURE / RISK MANAGEMENT",
+    industry: "Enterprise Portal",
+    platform: "Web Application",
     featured: false,
     tagline: "Rapid transition ownership stabilizing requirements during PM and BA departures.",
     overview: "Stepped up to take project ownership during a last-minute transition when the PM became unavailable and the primary BA departed.",
@@ -429,6 +440,8 @@ export const projectsData: Project[] = [
     number: "08",
     title: "MYRIX",
     category: "GO-LIVE OWNERSHIP / RELEASE MANAGEMENT",
+    industry: "Digital Product",
+    platform: "Web & Mobile",
     featured: false,
     tagline: "Delivery ownership near Phase 1 go-live, coordinating BA, PM, QA, and client dependencies.",
     overview: "Assumed ownership close to the Phase 1 go-live stage when original team availability was constrained, driving final deliverables to launch.",
@@ -465,22 +478,22 @@ export const experienceData: ExperienceItem[] = [
     id: "exp-current",
     company: "HiddenBrains InfoTech Pvt. Ltd.",
     role: "Associate Project Manager & Business Analyst",
-    period: "JAN 2019 — PRESENT (7+ YEARS)",
+    period: "CURRENT ROLE (7+ YEARS AT HIDDENBRAINS)",
     location: "Hyderabad, India / Remote",
     domain: "Broader Business, Product, QA & AI Responsibility",
     responsibilities: [
-      "Lead business analysis, requirements discovery, functional specifications (SRS/FRD), and product scoping across 48 enterprise projects.",
+      "Lead business analysis, requirements discovery, functional specifications (SRS/FRD), and product scoping across enterprise initiatives.",
       "Manage project coordination, sprint execution, dependency tracking, risk registers, and cross-functional team alignment.",
-      "Conduct end-to-end quality assurance (QA) test plan design, UAT sign-off cycles, and defect severity triage with clients.",
-      "Pioneer AI-driven business analysis workflows, using Generative AI for requirement refinement, prompt engineering, and ISO/IEC 42001 AI governance documentation.",
+      "Conduct end-to-end quality assurance (QA) test plan design, UAT sign-off cycles, and defect severity triage with stakeholders.",
+      "Apply AI-enabled business analysis workflows, using Generative AI for requirement refinement, prompt engineering, and ISO/IEC 42001 AI governance documentation.",
       "Bridge executive stakeholders, business users, UI/UX designers, engineering squads, and QA leads."
     ],
     keyContributions: [
       "Demonstrated 7+ years of continuous growth at HiddenBrains InfoTech, advancing from core BA tasks into cross-functional project ownership.",
-      "Delivered 48 projects spanning FinTech, Mobility, Logistics, Healthcare, E-Commerce, and Enterprise Systems.",
-      "Stepped up to lead project recovery (Omzaira) and emergency leadership transitions (Hogan, Moodful, Myrix) to guarantee launch deadlines."
+      "Supported initiatives spanning FinTech, Mobility, Logistics, Healthcare, E-Commerce, and Enterprise Systems.",
+      "Stepped up to lead project recovery (Omzaira) and rapid leadership transitions (Hogan, Moodful, Myrix) to safeguard launch deadlines."
     ],
-    highlights: ["7+ Years at HiddenBrains", "48 Projects Delivered", "AI-Driven BA Workflows", "ISO 42001 Documentation"]
+    highlights: ["7+ Years at HiddenBrains", "Cross-Functional Ownership", "AI-Enabled BA Workflows", "ISO 42001 Documentation"]
   },
   {
     id: "exp-growth",
@@ -521,45 +534,43 @@ export const experienceData: ExperienceItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "BUSINESS ANALYSIS",
-    description: "Core requirement discovery and functional specification capabilities.",
+    category: "SYSTEMS & INTEGRATION",
+    description: "Understanding system communication, REST APIs, and application workflows to collaborate effectively with engineering teams.",
     skills: [
-      { name: "Requirement Discovery & Elicitation", level: 95, tags: ["Core", "Discovery"] },
-      { name: "SRS / FRD & Functional Specs", level: 95, tags: ["Documentation", "SRS"] },
-      { name: "User Stories & Acceptance Criteria", level: 95, tags: ["Agile", "Jira"] },
-      { name: "Gap Analysis & Feasibility Study", level: 92, tags: ["Analysis"] },
-      { name: "BPMN & Process Flow Mapping", level: 90, tags: ["Visio", "Flows"] }
+      { name: "APIs & Integration Discussions", level: 88, tags: ["REST APIs", "JSON"] },
+      { name: "Third-Party System Integrations", level: 86, tags: ["Postman", "Webhooks"] },
+      { name: "Application Workflows & Flows", level: 92, tags: ["BPMN", "Visio"] },
+      { name: "System Architecture Communication", level: 85, tags: ["Microservices", "Specs"] }
     ]
   },
   {
-    category: "PRODUCT DISCOVERY & THINKING",
-    description: "Connecting user needs with product vision and functional clarity.",
+    category: "DATA & DATABASES",
+    description: "Working fluently with database concepts, data relationships, and reporting pipelines for informed business decisions.",
     skills: [
-      { name: "Business Problem Exploration", level: 92, tags: ["Problem Solving"] },
-      { name: "Low-Fi Wireframing & Figma Review", level: 88, tags: ["UI/UX"] },
-      { name: "User Journey & Value Mapping", level: 90, tags: ["UX Research"] },
-      { name: "Feature Prioritization (MoSCoW/RICE)", level: 92, tags: ["Product Scope"] }
+      { name: "Database Concepts & Modeling", level: 84, tags: ["SQL", "Schemas"] },
+      { name: "Data Relationships & Mapping", level: 88, tags: ["Data Flows", "Validation"] },
+      { name: "Business Rules & Data Flows", level: 92, tags: ["FRD", "Logic"] },
+      { name: "Reporting & Analytics", level: 88, tags: ["Excel", "Power BI"] }
     ]
   },
   {
-    category: "AI-DRIVEN BUSINESS ANALYSIS",
-    description: "Accelerating analysis, research, and documentation through AI.",
+    category: "CLOUD & INFRASTRUCTURE",
+    description: "Operational familiarity with cloud environments, hosting concepts, and release readiness alongside DevOps & tech leads.",
     skills: [
-      { name: "AI Prompt Engineering & Specs", level: 90, tags: ["LLM", "Prompts"] },
-      { name: "AI Requirement Refinement & Research", level: 92, tags: ["Productivity"] },
-      { name: "ISO/IEC 42001 AIMS Documentation", level: 88, tags: ["AI Governance"] },
-      { name: "Competitive AI & Market Research", level: 88, tags: ["Analysis"] }
+      { name: "Cloud Platform Familiarity", level: 82, tags: ["AWS", "Azure", "Firebase"] },
+      { name: "Deployment & Release Concepts", level: 86, tags: ["Cutover", "Go-Live"] },
+      { name: "Hosting & Infrastructure Awareness", level: 80, tags: ["Web", "Mobile"] },
+      { name: "Monitoring & Operational Support", level: 84, tags: ["Production Support"] }
     ]
   },
   {
-    category: "TECHNICAL FLUENCY",
-    description: "Strong technical understanding to communicate effectively with engineering teams.",
+    category: "DELIVERY & METHODOLOGY",
+    description: "Structured Agile and Scrum delivery coordination from discovery and sprint planning through UAT sign-off.",
     skills: [
-      { name: "REST API & JSON Specs", level: 88, tags: ["Postman", "Integration"] },
-      { name: "Web & Mobile Architecture Domain", level: 88, tags: ["Web", "Mobile"] },
-      { name: "Cloud & Infrastructure Awareness", level: 82, tags: ["AWS", "Azure", "Firebase"] },
-      { name: "Databases & Messaging Queue Domain", level: 82, tags: ["SQL", "Redis", "RabbitMQ"] },
-      { name: "QA & UAT Defect Triage", level: 92, tags: ["Quality", "Release"] }
+      { name: "Agile & Scrum Execution", level: 94, tags: ["Agile", "Scrum"] },
+      { name: "Sprint Planning & Backlog Tracking", level: 94, tags: ["Jira", "Trello"] },
+      { name: "Requirement Lifecycle (SRS / FRD)", level: 95, tags: ["Confluence", "User Stories"] },
+      { name: "UAT Coordination & Defect Triage", level: 92, tags: ["QA", "Sign-Off"] }
     ]
   }
 ];
@@ -666,3 +677,22 @@ export const galleryItems: GalleryItem[] = [
     aspect: "aspect-[4/3]"
   }
 ];
+
+/**
+ * Returns deduplicated project records keyed by normalized id/title so
+ * duplicate entries are never counted twice.
+ */
+export function getUniqueProjects(records: Project[] = projectsData): Project[] {
+  const seen = new Map<string, Project>();
+  for (const project of records) {
+    const key = (project.id || project.title).trim().toLowerCase();
+    if (key && !seen.has(key)) {
+      seen.set(key, project);
+    }
+  }
+  return Array.from(seen.values());
+}
+
+export function getProjectCount(records: Project[] = projectsData): number {
+  return getUniqueProjects(records).length;
+}

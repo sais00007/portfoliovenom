@@ -3,145 +3,196 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { skillCategories, personalInfo } from "@/data/portfolioData";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  CheckCircle2,
+  ShieldCheck,
+  Network,
+  Database,
+  Cloud,
+  Kanban,
+} from "lucide-react";
+
+const categoryIcons = [Network, Database, Cloud, Kanban];
 
 export default function Skills() {
   const [selectedNodeIdx, setSelectedNodeIdx] = useState(0);
 
-  const selectedCategory = skillCategories[selectedNodeIdx];
+  const selectedCategory = skillCategories[selectedNodeIdx] || skillCategories[0];
+  const ActiveCategoryIcon =
+    categoryIcons[selectedNodeIdx % categoryIcons.length] || Network;
 
   return (
-    <section id="skills" className="py-28 relative z-10 bg-obsidian/15 backdrop-blur-[1px]">
+    <section
+      id="skills"
+      className="py-16 md:py-24 lg:py-28 relative z-10 bg-obsidian/70 md:bg-obsidian/65 scroll-mt-20 sm:scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        
         {/* Editorial Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 lg:mb-20 gap-6">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
               <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
               <span>05 // TECHNICAL FLUENCY</span>
             </div>
-            <h2 className="font-display font-bold text-5xl sm:text-6xl md:text-7xl text-symbiote-white tracking-tight uppercase leading-[0.85]">
+            <h2 className="font-display font-bold text-4xl sm:text-6xl md:text-7xl text-symbiote-white tracking-tight uppercase leading-[0.85]">
               TECHNICAL<br />
-              FLUENCY &<br />
+              FLUENCY &amp;<br />
               METHODOLOGY
             </h2>
           </div>
-          <p className="font-mono text-xs text-text-secondary max-w-md uppercase tracking-wider leading-relaxed">
-            Business professional with strong technical literacy, ability to communicate effectively with engineering teams, and AI-enabled analysis tools.
+          <p className="font-sans text-xs sm:text-sm text-text-secondary max-w-md leading-relaxed">
+            Strong technical literacy across systems, databases, cloud concepts, and Agile delivery to partner effectively with engineering, architecture, and QA teams.
           </p>
         </div>
 
         {/* ECOSYSTEM VISUAL MAP CONTAINER */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-24">
-          
-          {/* Central Interactive Node Web (Left 7 Cols) */}
-          <div className="lg:col-span-7 relative min-h-[420px] rounded-3xl bg-card-dark/90 border border-graphite p-8 flex items-center justify-center overflow-hidden shadow-2xl">
-            
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-16 md:mb-24">
+          {/* Central Interactive Node Web (Left 6 Cols) */}
+          <div className="lg:col-span-6 relative rounded-3xl bg-card-dark/95 border border-graphite p-5 sm:p-8 flex flex-col items-center justify-between gap-6 md:min-h-[430px] overflow-hidden shadow-2xl">
             {/* Ambient Glow */}
-            <div className="absolute inset-0 bg-gradient-radial from-deep-blue/30 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-radial from-deep-blue/25 via-transparent to-transparent pointer-events-none" />
 
             {/* Symbiote SVG Neural Connections */}
             <svg
-              className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40"
+              viewBox="0 0 500 420"
+              preserveAspectRatio="none"
+              className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <g stroke="rgba(0, 168, 214, 0.4)" strokeWidth="1.5" fill="none">
-                <path d="M250,210 Q120,100 80,80" strokeDasharray="4 4" />
-                <path d="M250,210 Q380,100 420,80" strokeDasharray="4 4" />
-                <path d="M250,210 Q100,210 60,210" strokeDasharray="4 4" />
-                <path d="M250,210 Q400,210 440,210" strokeDasharray="4 4" />
-                <path d="M250,210 Q120,320 80,340" strokeDasharray="4 4" />
-                <path d="M250,210 Q380,320 420,340" strokeDasharray="4 4" />
+              <g stroke="rgba(0, 168, 214, 0.45)" strokeWidth="1.5" fill="none">
+                <path d="M250,210 Q160,110 110,65" strokeDasharray="4 4" />
+                <path d="M250,210 Q340,110 390,65" strokeDasharray="4 4" />
+                <path d="M250,210 Q160,310 110,355" strokeDasharray="4 4" />
+                <path d="M250,210 Q340,310 390,355" strokeDasharray="4 4" />
               </g>
             </svg>
 
-            {/* CENTRAL NODE: SAI */}
-            <motion.div
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-20 w-28 h-28 rounded-full bg-gradient-to-tr from-deep-blue via-electric-blue to-venom-cyan flex flex-col items-center justify-center text-symbiote-white shadow-[0_0_40px_rgba(0,168,214,0.6)] border-2 border-symbiote-white"
-            >
-              <span className="font-display text-3xl font-extrabold tracking-wider">SAI</span>
-              <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-symbiote-white">HUB</span>
-            </motion.div>
-
-            {/* DOMAIN NODES CIRCLES */}
-            <div className="absolute inset-0 z-10 p-6 flex flex-wrap items-center justify-between pointer-events-none">
-              {skillCategories.map((cat, idx) => {
+            {/* Top 2 Competency Groups */}
+            <div className="relative z-10 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              {skillCategories.slice(0, 2).map((cat, idx) => {
                 const isSelected = selectedNodeIdx === idx;
+                const CatIcon = categoryIcons[idx] || Network;
                 return (
-                  <motion.button
+                  <button
                     key={cat.category}
+                    type="button"
                     onClick={() => setSelectedNodeIdx(idx)}
-                    whileHover={{ scale: 1.1 }}
                     data-cursor="NODE"
-                    className={`pointer-events-auto px-4 py-2.5 rounded-2xl font-mono text-xs font-bold tracking-wider transition-all border shadow-xl flex items-center gap-2 ${
+                    className={`w-full p-3.5 rounded-2xl font-mono text-xs font-bold tracking-wider transition-all border shadow-xl flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan ${
                       isSelected
-                        ? "bg-card-dark border-venom-cyan text-symbiote-white shadow-[0_0_25px_rgba(0,168,214,0.6)]"
-                        : "bg-bio-dark border-graphite text-text-secondary hover:border-venom-cyan hover:text-symbiote-white"
+                        ? "bg-bio-dark border-venom-cyan text-symbiote-white shadow-[0_0_20px_rgba(0,168,214,0.35)]"
+                        : "bg-obsidian/90 border-graphite text-text-secondary hover:border-venom-cyan/60 hover:text-symbiote-white"
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-venom-cyan animate-pulse" />
-                    <span>{cat.category}</span>
-                  </motion.button>
+                    <div
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? "bg-obsidian border-venom-cyan text-venom-cyan"
+                          : "bg-bio-dark border-graphite text-text-muted"
+                      }`}
+                    >
+                      <CatIcon className="w-4 h-4" />
+                    </div>
+                    <span className="leading-snug">{cat.category}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* CENTRAL NODE: SAI */}
+            <motion.div
+              animate={{ scale: [1, 1.04, 1] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-deep-blue via-electric-blue to-venom-cyan flex flex-col items-center justify-center text-symbiote-white shadow-[0_0_35px_rgba(0,168,214,0.45)] border-2 border-symbiote-white shrink-0"
+            >
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-wider">
+                SAI
+              </span>
+              <span className="font-mono text-[8px] font-bold uppercase tracking-widest text-symbiote-white">
+                TECH FLUENCY
+              </span>
+            </motion.div>
+
+            {/* Bottom 2 Competency Groups */}
+            <div className="relative z-10 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              {skillCategories.slice(2, 4).map((cat, offsetIdx) => {
+                const idx = offsetIdx + 2;
+                const isSelected = selectedNodeIdx === idx;
+                const CatIcon = categoryIcons[idx] || Cloud;
+                return (
+                  <button
+                    key={cat.category}
+                    type="button"
+                    onClick={() => setSelectedNodeIdx(idx)}
+                    data-cursor="NODE"
+                    className={`w-full p-3.5 rounded-2xl font-mono text-xs font-bold tracking-wider transition-all border shadow-xl flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan ${
+                      isSelected
+                        ? "bg-bio-dark border-venom-cyan text-symbiote-white shadow-[0_0_20px_rgba(0,168,214,0.35)]"
+                        : "bg-obsidian/90 border-graphite text-text-secondary hover:border-venom-cyan/60 hover:text-symbiote-white"
+                    }`}
+                  >
+                    <div
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? "bg-obsidian border-venom-cyan text-venom-cyan"
+                          : "bg-bio-dark border-graphite text-text-muted"
+                      }`}
+                    >
+                      <CatIcon className="w-4 h-4" />
+                    </div>
+                    <span className="leading-snug">{cat.category}</span>
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Node Skill Breakdown Panel (Right 5 Cols) */}
+          {/* Grouped Competency Breakdown Panel (Right 6 Cols) */}
           <motion.div
             key={selectedCategory.category}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-5 rounded-3xl bg-card-dark/90 backdrop-blur-xl border border-graphite p-8 space-y-6 shadow-2xl"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="lg:col-span-6 rounded-3xl bg-card-dark/95 backdrop-blur-xl border border-graphite p-5 sm:p-8 space-y-6 shadow-2xl flex flex-col justify-between"
           >
-            <div className="space-y-2 pb-4">
-              <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
-                DOMAIN ECOSYSTEM // 0{selectedNodeIdx + 1}
-              </span>
-              <h3 className="font-display text-3xl text-symbiote-white tracking-wide uppercase">
-                {selectedCategory.category}
-              </h3>
-              <p className="font-sans text-xs text-text-secondary leading-relaxed">
-                {selectedCategory.description}
-              </p>
+            <div className="flex items-start justify-between gap-4 border-b border-graphite/70 pb-4">
+              <div className="space-y-1.5">
+                <span className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase block">
+                  COMPETENCY GROUP // 0{selectedNodeIdx + 1}
+                </span>
+                <h3 className="font-display text-3xl text-symbiote-white tracking-wide uppercase">
+                  {selectedCategory.category}
+                </h3>
+                <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  {selectedCategory.description}
+                </p>
+              </div>
+              <div className="w-11 h-11 rounded-xl bg-obsidian border border-venom-cyan/60 flex items-center justify-center text-venom-cyan shrink-0">
+                <ActiveCategoryIcon className="w-5 h-5" />
+              </div>
             </div>
 
-            {/* Skill Items */}
-            <div className="space-y-4">
-              {selectedCategory.skills.map((skill, sIdx) => (
+            {/* Clean Competency Cards (Avoiding cluttered micro-tags) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {selectedCategory.skills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="p-4 rounded-xl bg-obsidian border border-graphite space-y-2 hover:border-venom-cyan/50 transition-colors"
+                  className="p-4 rounded-xl bg-obsidian border border-graphite space-y-2.5 hover:border-venom-cyan/50 transition-colors"
                 >
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-symbiote-white font-bold flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-venom-cyan" />
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-venom-cyan shrink-0 mt-0.5" />
+                    <span className="font-sans text-xs sm:text-sm text-symbiote-white font-semibold leading-snug">
                       {skill.name}
                     </span>
-                    <span className="text-venom-cyan font-bold">{skill.level}%</span>
                   </div>
 
-                  {/* Level Progress Bar */}
-                  <div className="h-1.5 w-full bg-bio-dark rounded-full overflow-hidden border border-graphite">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 0.8, delay: sIdx * 0.08 }}
-                      className="h-full bg-gradient-to-r from-electric-blue to-venom-cyan shadow-[0_0_10px_#00A8D6]"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {skill.tags.map((t, tIdx) => (
+                  <div className="flex flex-wrap gap-1.5 pl-6">
+                    {skill.tags.map((tag) => (
                       <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded bg-card-dark border border-graphite font-mono text-[9px] text-text-muted"
+                        key={tag}
+                        className="px-2 py-0.5 rounded bg-bio-dark border border-graphite font-mono text-[10px] text-venom-cyan/90"
                       >
-                        #{t}
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -149,46 +200,46 @@ export default function Skills() {
               ))}
             </div>
           </motion.div>
-
         </div>
 
-        {/* PERSONAL WORKING PRINCIPLES SECTION */}
+        {/* WORK APPROACH & PROBLEM SOLVING SECTION */}
         <div className="space-y-10">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
               <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
-              <span>PERSONAL WORKING PRINCIPLES</span>
+              <span>06 // WORK APPROACH &amp; PROBLEM SOLVING</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl text-symbiote-white tracking-wide uppercase font-bold">
-              HOW I APPROACH WORK & PROBLEM SOLVING
+            <h2 className="font-display text-3xl sm:text-5xl text-symbiote-white tracking-wide uppercase font-bold">
+              HOW I APPROACH WORK &amp; PROBLEM SOLVING
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {personalInfo.workingPrinciples.map((principle, idx) => (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                key={principle.title}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="p-7 rounded-2xl bg-card-dark/90 backdrop-blur-xl border border-graphite space-y-3 hover:border-venom-cyan/80 transition-colors shadow-lg"
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="p-6 rounded-2xl bg-card-dark/92 backdrop-blur-xl border border-graphite space-y-3 hover:border-venom-cyan/70 transition-colors shadow-lg flex flex-col justify-between"
               >
-                <div className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>0{idx + 1} // PRINCIPLE</span>
+                <div className="space-y-2.5">
+                  <div className="font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>0{idx + 1} // PRINCIPLE</span>
+                  </div>
+                  <h3 className="font-display text-2xl text-symbiote-white font-bold tracking-wide uppercase">
+                    {principle.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed">
+                    {principle.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-2xl text-symbiote-white font-bold tracking-wide uppercase">
-                  {principle.title}
-                </h3>
-                <p className="font-sans text-xs text-text-secondary leading-relaxed">
-                  {principle.description}
-                </p>
               </motion.div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -4,14 +4,14 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 const tickerWords = [
-  "ANALYZE",
-  "ALIGN",
-  "DELIVER",
-  "IMPROVE",
-  "BUSINESS",
-  "TECHNOLOGY",
-  "PROCESS",
-  "GOVERNANCE",
+  "BUSINESS ANALYSIS",
+  "PRODUCT MANAGEMENT",
+  "PROJECT DELIVERY",
+  "REQUIREMENTS ENGINEERING",
+  "PROCESS GOVERNANCE",
+  "AI WORKFLOWS",
+  "TECHNOLOGY INTEGRATION",
+  "STAKEHOLDER ALIGNMENT",
 ];
 
 interface KineticTickerProps {
@@ -31,6 +31,32 @@ export default function KineticTicker({ className = "" }: KineticTickerProps) {
     }
   }, []);
 
+  if (prefersReducedMotion) {
+    return (
+      <div
+        aria-label="Core professional capabilities"
+        className={`relative z-20 w-full bg-bio-dark/90 border-y border-graphite/60 py-2.5 px-4 backdrop-blur-md select-none ${className}`}
+      >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+          {tickerWords.map((word, idx) => (
+            <div key={word} className="flex items-center gap-5">
+              <span
+                className={`font-display text-sm sm:text-base font-bold tracking-wider uppercase ${
+                  idx % 2 === 1 ? "text-venom-cyan" : "text-symbiote-white/85"
+                }`}
+              >
+                {word}
+              </span>
+              {idx < tickerWords.length - 1 && (
+                <span className="w-1 h-1 rounded-full bg-venom-cyan/70" />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
@@ -38,23 +64,23 @@ export default function KineticTicker({ className = "" }: KineticTickerProps) {
     >
       <div className="flex w-max">
         <motion.div
-          animate={prefersReducedMotion ? { x: 0 } : { x: ["0%", "-50%"] }}
+          animate={{ x: ["0%", "-50%"] }}
           transition={{
-            duration: 30,
+            duration: 38,
             repeat: Infinity,
             ease: "linear",
           }}
           className="flex items-center gap-7 sm:gap-10 whitespace-nowrap"
         >
-          {/* Double array so a -50% translateX loop is perfectly seamless */}
-          {[...tickerWords, ...tickerWords, ...tickerWords, ...tickerWords].map((word, idx) => {
+          {/* Double set for seamless -50% loop */}
+          {[...tickerWords, ...tickerWords].map((word, idx) => {
             const isCyan = idx % 2 === 1;
             return (
               <div key={idx} className="flex items-center gap-7 sm:gap-10">
                 <span
-                  className={`font-display text-base sm:text-lg md:text-xl font-bold tracking-wider uppercase transition-colors ${
+                  className={`font-display text-sm sm:text-base md:text-lg font-bold tracking-wider uppercase transition-colors ${
                     isCyan
-                      ? "text-venom-cyan/95 drop-shadow-[0_0_10px_rgba(0,168,214,0.35)]"
+                      ? "text-venom-cyan/95 drop-shadow-[0_0_8px_rgba(0,168,214,0.3)]"
                       : "text-symbiote-white/80"
                   }`}
                 >

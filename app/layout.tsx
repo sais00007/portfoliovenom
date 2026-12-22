@@ -24,7 +24,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sai Kumar Chukka | Associate Project Manager & Business Analyst",
+  title: "SKC's - Portfolio",
   description:
     "Portfolio of Sai Kumar Chukka, Associate Project Manager and Business Analyst working across product, technology, software delivery and digital experiences.",
   keywords: [
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: "/favicon.png?v=2",
+    shortcut: "/favicon.png?v=2",
+    apple: "/favicon.png?v=2",
   },
   twitter: {
     card: "summary_large_image",

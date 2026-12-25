@@ -9,7 +9,7 @@ const dockLinks = [
   { label: "LinkedIn", href: personalInfo.socialLinks.linkedin, icon: Linkedin, external: true },
   { label: "GitHub", href: personalInfo.socialLinks.github, icon: Github, external: true },
   { label: "Instagram", href: personalInfo.socialLinks.instagram, icon: Instagram, external: true },
-  { label: "Resume", href: personalInfo.socialLinks.resume, icon: FileText, external: true },
+  { label: "Request CV", href: `${personalInfo.socialLinks.email}?subject=Resume%20Request`, icon: FileText },
   { label: "Contact", href: "#contact", icon: Send },
 ];
 

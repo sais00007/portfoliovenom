@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Terminal } from "lucide-react";
 
 const navItems = [
-  { label: "SERVICES", href: "#services" },
+  { label: "ABOUT", href: "#services" },
   { label: "PROJECTS", href: "#projects" },
-  { label: "AWARDS", href: "#awards" },
+  { label: "LEADERSHIP", href: "#awards" },
   { label: "SKILLS", href: "#skills" },
   { label: "EXPERIENCE", href: "#experience" },
   { label: "GALLERY", href: "#gallery" },
@@ -98,7 +98,7 @@ export default function Navigation() {
                 </span>
                 <span className="text-symbiote-white/30 text-xs font-mono hidden sm:inline-block">/</span>
                 <span className="font-mono text-[10px] text-venom-cyan font-bold uppercase tracking-wider hidden sm:inline-block whitespace-nowrap">
-                  ASSOCIATE PM & BA
+                  SENIOR BUSINESS ANALYST
                 </span>
               </div>
             </a>
@@ -184,7 +184,7 @@ export default function Navigation() {
 
             <div className="pt-8 text-center">
               <p className="font-mono text-xs text-text-muted uppercase">
-                SAI KUMAR CHUKKA — HYDERABAD / REMOTE
+                SAI KUMAR CHUKKA — SENIOR BUSINESS ANALYST
               </p>
             </div>
           </motion.div>

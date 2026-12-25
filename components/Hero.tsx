@@ -1,43 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { personalInfo, getProjectCount } from "@/data/portfolioData";
-import { ArrowRight, Download, ChevronDown } from "lucide-react";
+import { personalInfo } from "@/data/portfolioData";
+import { ArrowRight, Send, ChevronDown } from "lucide-react";
 import PhysicsLanyardCard from "./PhysicsLanyardCard";
 import KineticTicker from "./KineticTicker";
 
 export default function Hero() {
-  const documentedProjectCount = getProjectCount();
-
-  const scrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-20 pb-0 sm:pt-24 md:pt-28 flex flex-col justify-between overflow-hidden z-10 bg-gradient-to-b from-obsidian/25 via-transparent to-obsidian/35 md:bg-none scroll-mt-20"
+      className="relative min-h-screen pt-20 pb-20 sm:pt-22 sm:pb-24 md:pt-24 xl:pb-0 flex flex-col justify-between overflow-hidden z-10 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10 my-auto py-4 sm:py-8 lg:py-10">
+      {/* Contrast Scrim over Portrait Background for Readability Across Viewports */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian/85 lg:bg-gradient-to-r lg:from-obsidian/85 lg:via-obsidian/45 lg:to-obsidian/25"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 md:px-8 w-full relative z-10 my-auto py-3 sm:py-6 lg:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* LEFT COLUMN: Editorial Typography & CTAs (Matching Reference media_1787585083895.jpg) */}
+          {/* LEFT COLUMN: Editorial Typography & CTAs */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-5 sm:space-y-6 text-left"
+            className="lg:col-span-6 space-y-4 sm:space-y-5 text-left"
           >
             {/* Small Technical Label */}
-            <div className="inline-flex items-center gap-2 font-mono text-[10px] text-venom-cyan font-bold tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan font-bold tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan animate-pulse" />
-              <span>HELLO, I'M</span>
+              <span>HELLO, I&apos;M</span>
             </div>
 
             {/* Oversized Display Name (Level 1 Display) */}
             <div className="space-y-0">
-              <h1 className="font-display font-bold text-[3.75rem] sm:text-[6rem] md:text-[7.5rem] lg:text-[9rem] leading-[0.82] tracking-tight uppercase text-symbiote-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
+              <h1 className="font-display font-bold text-[3.75rem] sm:text-[5.5rem] md:text-[6.75rem] lg:text-[8.25rem] leading-[0.84] tracking-tight uppercase text-symbiote-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
                 <motion.span
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -70,34 +74,33 @@ export default function Hero() {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian/80 border border-venom-cyan/50 backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan" />
                 <p className="font-mono text-xs sm:text-sm text-symbiote-white font-bold tracking-widest uppercase">
-                  ASSOCIATE PROJECT MANAGER <span className="text-venom-cyan">&amp;</span> BUSINESS ANALYST
+                  {personalInfo.primaryTitle}
                 </p>
               </div>
 
-              {/* High-Impact Statement matching reference media_1787668891712 */}
-              <h3 className="font-display text-xl sm:text-3xl text-symbiote-white font-bold tracking-wide uppercase leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
-                BRIDGING BUSINESS, PRODUCT &amp; TECHNOLOGY TO DELIVER <span className="text-transparent bg-clip-text bg-gradient-to-r from-venom-cyan to-electric-blue">REAL IMPACT.</span>
+              {/* High-Impact Statement */}
+              <h3 className="font-display text-xl sm:text-3xl text-symbiote-white font-bold tracking-wide uppercase leading-snug drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+                BRIDGING BUSINESS ANALYSIS, PRODUCT THINKING &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-venom-cyan to-electric-blue">PROJECT DELIVERY.</span>
               </h3>
 
               {/* Category Pills */}
-              <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-venom-cyan font-bold tracking-wider uppercase">
-                <span className="px-2.5 py-1 rounded bg-deep-blue/40 border border-venom-cyan/40">BUSINESS ANALYSIS</span>
-                <span className="px-2.5 py-1 rounded bg-deep-blue/40 border border-venom-cyan/40">PRODUCT</span>
-                <span className="px-2.5 py-1 rounded bg-deep-blue/40 border border-venom-cyan/40">TECHNOLOGY</span>
-                <span className="px-2.5 py-1 rounded bg-deep-blue/40 border border-venom-cyan/40">AI</span>
+              <div className="flex flex-wrap gap-2 pt-0.5 font-mono text-[10px] text-venom-cyan font-bold tracking-wider uppercase">
+                <span className="px-2.5 py-1 rounded bg-deep-blue/50 border border-venom-cyan/45">BUSINESS ANALYSIS</span>
+                <span className="px-2.5 py-1 rounded bg-deep-blue/50 border border-venom-cyan/45">PRODUCT THINKING</span>
+                <span className="px-2.5 py-1 rounded bg-deep-blue/50 border border-venom-cyan/45">PROJECT DELIVERY</span>
               </div>
             </div>
 
             {/* Concise Bio Narrative */}
-            <p className="text-symbiote-white/85 text-sm md:text-base max-w-lg leading-relaxed font-sans font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-              I help organizations turn complexity into clarity. With a strong foundation in Business Analysis, Product Management and Technology, I drive data-informed decisions, build scalable solutions and deliver real business impact.
+            <p className="text-symbiote-white/90 text-sm sm:text-[15px] md:text-base max-w-xl leading-relaxed font-sans font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+              {personalInfo.shortBio}
             </p>
 
             {/* Action Buttons Row */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
               <a
                 href="#projects"
-                onClick={scrollToProjects}
+                onClick={(e) => scrollToSection(e, "projects")}
                 data-cursor="WORK"
                 className="sm:min-w-[178px] justify-center px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-mono text-xs md:text-sm font-bold tracking-wider text-symbiote-white bg-gradient-to-r from-deep-blue via-electric-blue to-venom-cyan border border-venom-cyan/70 hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-[0_0_20px_rgba(0,168,214,0.45)] flex items-center gap-2 group"
               >
@@ -106,14 +109,13 @@ export default function Hero() {
               </a>
 
               <a
-                href={personalInfo.socialLinks.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="DOWNLOAD"
+                href="#contact"
+                onClick={(e) => scrollToSection(e, "contact")}
+                data-cursor="CONNECT"
                 className="sm:min-w-[178px] justify-center px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-mono text-xs md:text-sm font-bold tracking-wider text-symbiote-white bg-card-dark/95 border border-graphite hover:border-venom-cyan hover:-translate-y-0.5 transition-all hover:bg-bio-dark shadow-xl flex items-center gap-2"
               >
-                <span>DOWNLOAD CV</span>
-                <Download className="w-4 h-4 text-venom-cyan" />
+                <span>LET&apos;S CONNECT</span>
+                <Send className="w-4 h-4 text-venom-cyan" />
               </a>
             </div>
 
@@ -124,19 +126,19 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN / CENTER-RIGHT: Physics Lanyard ID Card & Vertical Stats Stack (Matching Reference media_1787585083895.jpg) */}
+          {/* RIGHT COLUMN / CENTER-RIGHT: Physics Lanyard ID Card & Vertical Stats Stack */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-center space-y-6 pt-4 lg:pt-0"
+            className="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-center space-y-5 pt-2 lg:pt-0"
           >
-            {/* Outlined Oversized Name Backdrop (Subordinate behind portrait card in established layering) */}
+            {/* Outlined Oversized Name Backdrop (Subordinate behind portrait card) */}
             <div
-              className="absolute -top-6 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:-top-20 lg:-right-4 select-none pointer-events-none z-0 overflow-hidden max-w-full opacity-20 sm:opacity-25"
+              className="absolute top-0 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:-top-16 lg:right-0 select-none pointer-events-none z-0 overflow-hidden max-w-full opacity-15 sm:opacity-20"
               aria-hidden="true"
             >
-              <span className="font-display font-extrabold text-[4.75rem] sm:text-[8rem] lg:text-[11.5rem] tracking-tighter uppercase leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(0,168,214,0.35)] block whitespace-nowrap">
+              <span className="font-display font-extrabold text-[4.5rem] sm:text-[7.5rem] lg:text-[10.5rem] tracking-tighter uppercase leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(0,168,214,0.35)] block whitespace-nowrap">
                 CHUKKAJI
               </span>
             </div>
@@ -144,39 +146,39 @@ export default function Hero() {
             {/* Hanging Physics Lanyard ID Card */}
             <PhysicsLanyardCard />
 
-            {/* Vertical Stats Stack (Matching Reference media_1787585083895.jpg) */}
-            <div className="w-full max-w-xl lg:max-w-xs grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-4 pt-2 text-center lg:text-right relative z-10">
-              {/* Stat 1: 7+ */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
-                <div className="font-display text-3xl sm:text-4xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-center lg:justify-end gap-1">
-                  <span className="text-venom-cyan">7+</span>
+            {/* Vertical Stats Stack */}
+            <div className="w-full max-w-xl lg:max-w-xs grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 lg:gap-3 pt-1 text-center lg:text-right relative z-10">
+              {/* Stat 1: 8 Years */}
+              <div className="p-3 sm:p-3.5 rounded-2xl bg-card-dark/85 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-0.5">
+                <div className="font-display text-2xl sm:text-3xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-center lg:justify-end gap-1">
+                  <span className="text-venom-cyan">8 YRS</span>
                 </div>
                 <div className="font-mono text-[10px] text-symbiote-white font-bold uppercase tracking-wider">
-                  YEARS EXPERIENCE
+                  8 YEARS EXPERIENCE
                 </div>
-                <div className="font-mono text-[9px] text-text-muted">Joined Jan 2, 2019 at HiddenBrains</div>
+                <div className="font-mono text-[10px] text-text-secondary">Business Analysis &amp; Delivery</div>
               </div>
 
-              {/* Stat 2: Dynamic Verified Case Study Count */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
-                <div className="font-display text-3xl sm:text-4xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-center lg:justify-end gap-1">
-                  <span className="text-venom-cyan">{documentedProjectCount}</span>
+              {/* Stat 2: 50+ Projects in Portfolio */}
+              <div className="p-3 sm:p-3.5 rounded-2xl bg-card-dark/85 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-0.5">
+                <div className="font-display text-2xl sm:text-3xl text-symbiote-white font-extrabold tracking-wide flex items-center justify-center lg:justify-end gap-1">
+                  <span className="text-venom-cyan">50+</span>
                 </div>
                 <div className="font-mono text-[10px] text-symbiote-white font-bold uppercase tracking-wider">
-                  DOCUMENTED CASE STUDIES
+                  PROJECTS IN PORTFOLIO
                 </div>
-                <div className="font-mono text-[9px] text-text-muted">Across Enterprise Domains</div>
+                <div className="font-mono text-[10px] text-text-secondary">Multi-Domain Archive</div>
               </div>
 
-              {/* Stat 3: BA -> PM */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-card-dark/80 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-1">
-                <div className="font-display text-2xl sm:text-3xl text-venom-cyan font-extrabold tracking-wide">
-                  BA → PM
+              {/* Stat 3: Business Analysis & Project Delivery */}
+              <div className="p-3 sm:p-3.5 rounded-2xl bg-card-dark/85 backdrop-blur-xl border border-graphite hover:border-venom-cyan/60 hover:shadow-[0_0_20px_rgba(0,168,214,0.2)] hover:-translate-y-0.5 transition-all duration-300 space-y-0.5">
+                <div className="font-display text-xl sm:text-2xl text-venom-cyan font-extrabold tracking-wide">
+                  BA + DELIVERY
                 </div>
                 <div className="font-mono text-[10px] text-symbiote-white font-bold uppercase tracking-wider">
-                  BUSINESS TO PRODUCT MINDSET
+                  BUSINESS ANALYSIS &amp; PROJECT DELIVERY
                 </div>
-                <div className="font-mono text-[9px] text-text-muted">Cross-Functional Ownership</div>
+                <div className="font-mono text-[10px] text-text-secondary">3–4 Yrs Broader Coordination</div>
               </div>
             </div>
 

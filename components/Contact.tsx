@@ -6,14 +6,14 @@ import { personalInfo } from "@/data/portfolioData";
 import {
   Mail,
   Linkedin,
-  Download,
+  FileText,
   Calendar,
   Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
   Quote,
-  MapPin,
+  Globe,
 } from "lucide-react";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -109,25 +109,35 @@ export default function Contact() {
     document.getElementById("contact-name")?.focus();
   };
 
+  const requestCv = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setFormData((prev) => ({
+      ...prev,
+      subject: prev.subject || "Resume / CV Request",
+    }));
+    document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("contact-name")?.focus();
+  };
+
   return (
     <section
       id="contact"
-      className="py-16 md:py-24 lg:py-28 relative overflow-hidden bg-obsidian/35 md:bg-obsidian/20 z-10 scroll-mt-20 sm:scroll-mt-24"
+      className="py-20 md:py-28 pb-24 xl:pb-28 relative overflow-hidden bg-obsidian/55 md:bg-obsidian/45 border-t border-graphite/50 z-10 scroll-mt-20 sm:scroll-mt-24"
     >
       {/* Background Cinematic Image Layer */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-35">
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-25">
         <Image
           src="/images/contact_bg.jpg"
           alt="Cinematic Symbiote Contact Background"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center filter brightness-90 contrast-110"
+          className="object-cover object-center filter brightness-75 contrast-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/95" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 space-y-8 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 space-y-10 sm:space-y-12">
         {/* Section Header */}
         <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
           <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
@@ -136,7 +146,7 @@ export default function Contact() {
 
         {/* Closing Headline */}
         <div className="space-y-3">
-          <h2 className="font-display font-bold text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] text-symbiote-white tracking-tight leading-[0.82] uppercase drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
+          <h2 className="font-display font-bold text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] text-symbiote-white tracking-tight leading-[0.88] uppercase drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]">
             LET&apos;S BUILD <br />
             SOMETHING <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-symbiote-white via-venom-cyan to-electric-blue">
@@ -173,13 +183,12 @@ export default function Contact() {
               </a>
 
               <a
-                href={personalInfo.socialLinks.resume}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contact-form"
+                onClick={requestCv}
                 className="flex items-center gap-3 p-3 rounded-xl bg-bio-dark border border-graphite hover:border-venom-cyan text-symbiote-white hover:text-venom-cyan transition-all"
               >
-                <Download className="w-4 h-4 text-venom-cyan shrink-0" />
-                <span>Download CV</span>
+                <FileText className="w-4 h-4 text-venom-cyan shrink-0" />
+                <span>Request CV</span>
               </a>
 
               <a
@@ -355,8 +364,8 @@ export default function Contact() {
               <p className="font-mono text-[11px] text-text-secondary">
                 {personalInfo.status}
               </p>
-              <div className="flex items-center gap-2 pt-2 border-t border-graphite/70 font-mono text-[10px] text-text-muted">
-                <MapPin className="w-3.5 h-3.5 text-venom-cyan shrink-0" />
+              <div className="flex items-center gap-2 pt-2 border-t border-graphite/70 font-mono text-[10px] text-text-secondary">
+                <Globe className="w-3.5 h-3.5 text-venom-cyan shrink-0" />
                 <span>{personalInfo.location}</span>
               </div>
             </div>

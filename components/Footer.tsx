@@ -43,13 +43,13 @@ export default function Footer() {
               </span>
             </div>
             <p className="font-mono text-[11px] sm:text-xs text-text-muted leading-relaxed">
-              ASSOCIATE PROJECT MANAGER • BUSINESS ANALYST | PRODUCT & TECH
+              SENIOR BUSINESS ANALYST • BUSINESS ANALYSIS | PRODUCT THINKING | PROJECT DELIVERY
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs">
-            <a href="#services" className="hover:text-venom-cyan transition-colors">Services</a>
+            <a href="#services" className="hover:text-venom-cyan transition-colors">About</a>
             <a href="#projects" className="hover:text-venom-cyan transition-colors">Projects</a>
             <a href="#awards" className="hover:text-venom-cyan transition-colors">Leadership</a>
             <a href="#skills" className="hover:text-venom-cyan transition-colors">Skills</a>

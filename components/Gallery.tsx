@@ -2,13 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import {
+  ARCHIVE_CATEGORY_FILTERS,
+  ArchiveCategoryFilter,
   galleryItems,
   GalleryItem,
-  getUniqueProjects,
+  getPublishedProjects,
   Project,
 } from "@/data/portfolioData";
+import ProjectCard, { ProjectImageFrame } from "./ProjectCard";
 import Lightbox from "./Lightbox";
 import ProjectModal from "./ProjectModal";
 import {
@@ -16,48 +18,13 @@ import {
   ArrowRight,
   Search,
   X,
-  FolderKanban,
   Filter,
 } from "lucide-react";
 
 type ArchiveMode = "ALL" | "PROJECTS" | "ARTIFACTS";
 
-function SafeArchiveImage({
-  src,
-  alt,
-  sizes,
-}: {
-  src: string;
-  alt: string;
-  sizes: string;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  if (!src || failed) {
-    return (
-      <div className="absolute inset-0 bg-gradient-to-br from-deep-blue/50 via-obsidian to-bio-dark flex flex-col items-center justify-center gap-2 text-venom-cyan/70">
-        <FolderKanban className="w-7 h-7" />
-        <span className="font-mono text-[9px] uppercase tracking-widest text-text-muted">
-          ARCHIVE RECORD
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes={sizes}
-      onError={() => setFailed(true)}
-      className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-90 group-hover:brightness-100"
-    />
-  );
-}
-
 export default function Gallery() {
-  const uniqueProjects = useMemo(() => getUniqueProjects(), []);
+  const publishedProjects = useMemo(() => getPublishedProjects(), []);
 
   const [selectedArtifact, setSelectedArtifact] = useState<GalleryItem | null>(
     null
@@ -66,43 +33,47 @@ export default function Gallery() {
 
   const [archiveMode, setArchiveMode] = useState<ArchiveMode>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedIndustry, setSelectedIndustry] = useState("ALL");
+  const [selectedCategory, setSelectedCategory] =
+    useState<ArchiveCategoryFilter>("All Projects");
+  const [selectedStatus, setSelectedStatus] = useState("ALL");
   const [selectedPlatform, setSelectedPlatform] = useState("ALL");
-  const [selectedArtifactCategory, setSelectedArtifactCategory] =
-    useState("ALL");
 
-  const industries = useMemo(
+  const statuses = useMemo(
     () => [
       "ALL",
-      ...Array.from(new Set(uniqueProjects.map((p) => p.industry).filter(Boolean))),
+      ...Array.from(
+        new Set(
+          publishedProjects
+            .map((p) => p.engagementStatus)
+            .filter((s): s is NonNullable<typeof s> => Boolean(s))
+        )
+      ),
     ],
-    [uniqueProjects]
+    [publishedProjects]
   );
 
   const platforms = useMemo(
     () => [
       "ALL",
-      ...Array.from(new Set(uniqueProjects.map((p) => p.platform).filter(Boolean))),
+      ...Array.from(new Set(publishedProjects.map((p) => p.platform).filter(Boolean))),
     ],
-    [uniqueProjects]
-  );
-
-  const artifactCategories = useMemo(
-    () => [
-      "ALL",
-      ...Array.from(new Set(galleryItems.map((i) => i.category))),
-    ],
-    []
+    [publishedProjects]
   );
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredProjects = useMemo(() => {
-    if (archiveMode === "ARTIFACTS" || selectedArtifactCategory !== "ALL") {
+    if (archiveMode === "ARTIFACTS") {
       return [];
     }
-    return uniqueProjects.filter((p) => {
-      if (selectedIndustry !== "ALL" && p.industry !== selectedIndustry) {
+    return publishedProjects.filter((p) => {
+      if (selectedCategory !== "All Projects") {
+        const matchesCat =
+          p.categories?.includes(selectedCategory) ||
+          p.category.toLowerCase().includes(selectedCategory.toLowerCase());
+        if (!matchesCat) return false;
+      }
+      if (selectedStatus !== "ALL" && p.engagementStatus !== selectedStatus) {
         return false;
       }
       if (selectedPlatform !== "ALL" && p.platform !== selectedPlatform) {
@@ -111,7 +82,10 @@ export default function Gallery() {
       if (!normalizedQuery) return true;
       const haystack = [
         p.title,
+        p.publicAlias || "",
         p.category,
+        ...(p.categories || []),
+        p.engagementStatus || "",
         p.industry,
         p.platform,
         p.role,
@@ -124,70 +98,68 @@ export default function Gallery() {
     });
   }, [
     archiveMode,
-    uniqueProjects,
-    selectedIndustry,
+    publishedProjects,
+    selectedCategory,
+    selectedStatus,
     selectedPlatform,
-    selectedArtifactCategory,
     normalizedQuery,
   ]);
 
   const filteredArtifacts = useMemo(() => {
     if (
       archiveMode === "PROJECTS" ||
-      selectedIndustry !== "ALL" ||
+      selectedCategory !== "All Projects" ||
+      selectedStatus !== "ALL" ||
       selectedPlatform !== "ALL"
     ) {
       return [];
     }
     return galleryItems.filter((item) => {
-      if (
-        selectedArtifactCategory !== "ALL" &&
-        item.category !== selectedArtifactCategory
-      ) {
-        return false;
-      }
       if (!normalizedQuery) return true;
       const haystack = `${item.title} ${item.category} ${item.description}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     });
   }, [
     archiveMode,
-    selectedIndustry,
+    selectedCategory,
+    selectedStatus,
     selectedPlatform,
-    selectedArtifactCategory,
     normalizedQuery,
   ]);
 
   const totalMatches = filteredProjects.length + filteredArtifacts.length;
-  const totalRecords = uniqueProjects.length + galleryItems.length;
+  const totalRecords = publishedProjects.length + galleryItems.length;
   const hasActiveFilters =
     archiveMode !== "ALL" ||
     searchQuery.trim() !== "" ||
-    selectedIndustry !== "ALL" ||
-    selectedPlatform !== "ALL" ||
-    selectedArtifactCategory !== "ALL";
+    selectedCategory !== "All Projects" ||
+    selectedStatus !== "ALL" ||
+    selectedPlatform !== "ALL";
 
   const clearFilters = () => {
     setArchiveMode("ALL");
     setSearchQuery("");
-    setSelectedIndustry("ALL");
+    setSelectedCategory("All Projects");
+    setSelectedStatus("ALL");
     setSelectedPlatform("ALL");
-    setSelectedArtifactCategory("ALL");
   };
 
   const archiveStats = [
-    { value: String(uniqueProjects.length).padStart(2, "0"), label: "DOCUMENTED PROJECTS" },
-    { value: String(industries.length - 1).padStart(2, "0"), label: "INDUSTRY DOMAINS" },
-    { value: "7+", label: "YEARS AT HIDDENBRAINS" },
-    { value: String(galleryItems.length).padStart(2, "0"), label: "DELIVERY ARTIFACTS" },
+    { value: "50+", label: "PORTFOLIO ARCHIVE" },
+    {
+      value: String(publishedProjects.filter((p) => p.featured).length).padStart(2, "0"),
+      label: "PRIMARY CASE STUDIES",
+    },
+    { value: "8", label: "YEARS EXPERIENCE" },
+    { value: String(galleryItems.length).padStart(2, "0"), label: "VISUAL ARTIFACTS" },
   ];
 
   return (
     <section
       id="gallery"
-      className="py-16 md:py-24 lg:py-28 relative z-10 bg-obsidian/65 md:bg-obsidian/60 scroll-mt-20 sm:scroll-mt-24"
+      className="py-20 md:py-28 relative z-10 bg-obsidian/70 md:bg-obsidian/65 border-t border-graphite/50 scroll-mt-20 sm:scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-8 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-10 sm:space-y-12">
         {/* Section Header */}
         <div className="inline-flex items-center gap-2 font-mono text-xs text-venom-cyan uppercase tracking-widest font-bold">
           <span className="w-2 h-2 rounded-sm bg-venom-cyan" />
@@ -196,12 +168,14 @@ export default function Gallery() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4">
           <div className="space-y-2">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-symbiote-white tracking-tight uppercase leading-[0.85]">
-              PROJECTS &amp;<br />
-              DELIVERY ARCHIVE
+            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-symbiote-white tracking-tight uppercase leading-[0.92]">
+              PROJECTS &amp;{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-venom-cyan to-electric-blue">
+                DELIVERY ARCHIVE
+              </span>
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-text-secondary max-w-xl">
-              Search and filter verified case records, product workflows, requirement specs, and governance artifacts across industries.
+            <p className="font-sans text-sm text-text-secondary max-w-xl leading-relaxed">
+              Search and filter selected case studies, supporting records, workflows, and illustrative artifacts by category, engagement status, and platform.
             </p>
           </div>
 
@@ -209,12 +183,12 @@ export default function Gallery() {
             href="#projects"
             className="inline-flex items-center gap-2 font-mono text-xs font-bold text-venom-cyan hover:text-symbiote-white uppercase tracking-widest transition-colors self-start md:self-auto"
           >
-            <span>BACK TO FEATURED</span>
+            <span>BACK TO CASE STUDIES</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>
 
-        {/* 4 Dynamic Verified Metric Boxes */}
+        {/* 4 Summary Metric Boxes */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {archiveStats.map((stat) => (
             <div
@@ -231,7 +205,7 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Search & Filter Control Panel */}
+        {/* Search & Category Filter Control Panel */}
         <div className="rounded-2xl bg-card-dark/95 border border-graphite p-4 sm:p-6 space-y-4 shadow-xl">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Search Box */}
@@ -242,12 +216,12 @@ export default function Gallery() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search projects and artifacts"
-                placeholder="Search by project name, industry, role, or tool (e.g. Jira, AI, FinTech)..."
+                placeholder="Search by project name, alias, category, role, or platform..."
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-bio-dark border border-graphite text-symbiote-white placeholder:text-text-muted font-sans text-base sm:text-xs focus:border-venom-cyan focus:outline-none transition-colors"
               />
             </div>
 
-            {/* Archive Scope Switcher + Record Count */}
+            {/* Archive Scope Switcher */}
             <div className="flex flex-wrap items-center justify-between md:justify-end gap-2">
               {(["ALL", "PROJECTS", "ARTIFACTS"] as ArchiveMode[]).map((mode) => (
                 <button
@@ -266,10 +240,33 @@ export default function Gallery() {
             </div>
           </div>
 
-          {/* Real Data-Driven Filter Dropdowns / Pills */}
+          {/* Primary Category Filter Pills */}
+          {archiveMode !== "ARTIFACTS" && (
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-graphite/60">
+              {ARCHIVE_CATEGORY_FILTERS.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-colors border ${
+                      isSelected
+                        ? "bg-deep-blue/70 border-venom-cyan text-symbiote-white"
+                        : "bg-bio-dark border-graphite text-text-secondary hover:border-venom-cyan/50 hover:text-symbiote-white"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Compact Secondary Filters (Engagement Status & Platform) */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-graphite/60">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-[10px] text-text-muted uppercase flex items-center gap-1.5">
+              <span className="font-mono text-[10px] text-text-secondary uppercase flex items-center gap-1.5">
                 <Filter className="w-3.5 h-3.5 text-venom-cyan" />
                 FILTERS:
               </span>
@@ -277,14 +274,14 @@ export default function Gallery() {
               {archiveMode !== "ARTIFACTS" && (
                 <>
                   <select
-                    aria-label="Filter by industry"
-                    value={selectedIndustry}
-                    onChange={(e) => setSelectedIndustry(e.target.value)}
+                    aria-label="Filter by engagement status"
+                    value={selectedStatus}
+                    onChange={(e) => setSelectedStatus(e.target.value)}
                     className="px-3 py-1.5 rounded-lg bg-bio-dark border border-graphite font-mono text-[11px] text-symbiote-white focus:border-venom-cyan focus:outline-none"
                   >
-                    {industries.map((ind) => (
-                      <option key={ind} value={ind}>
-                        {ind === "ALL" ? "All Industries" : ind}
+                    {statuses.map((st) => (
+                      <option key={st} value={st}>
+                        {st === "ALL" ? "All Statuses" : st}
                       </option>
                     ))}
                   </select>
@@ -302,21 +299,6 @@ export default function Gallery() {
                     ))}
                   </select>
                 </>
-              )}
-
-              {archiveMode !== "PROJECTS" && (
-                <select
-                  aria-label="Filter artifacts by category"
-                  value={selectedArtifactCategory}
-                  onChange={(e) => setSelectedArtifactCategory(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg bg-bio-dark border border-graphite font-mono text-[11px] text-symbiote-white focus:border-venom-cyan focus:outline-none"
-                >
-                  {artifactCategories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat === "ALL" ? "All Artifact Types" : cat}
-                    </option>
-                  ))}
-                </select>
               )}
             </div>
 
@@ -344,8 +326,8 @@ export default function Gallery() {
             <p className="font-display text-2xl text-symbiote-white uppercase">
               No Matching Records Found
             </p>
-            <p className="font-sans text-xs text-text-secondary max-w-md mx-auto">
-              Try adjusting your search keywords or resetting active industry, platform, and category filters.
+            <p className="font-sans text-xs sm:text-sm text-text-secondary max-w-md mx-auto">
+              No published case studies or visuals match the current search and filter combination.
             </p>
             <button
               type="button"
@@ -361,46 +343,16 @@ export default function Gallery() {
             {filteredProjects.length > 0 && (
               <div className="space-y-4">
                 <div className="font-mono text-xs text-venom-cyan font-bold uppercase tracking-widest">
-                  // CASE RECORDS ({filteredProjects.length})
+                  // PUBLISHED ARCHIVE PROJECTS ({filteredProjects.length})
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {filteredProjects.map((project) => (
-                    <button
+                    <ProjectCard
                       key={project.id}
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-left rounded-2xl bg-card-dark/90 border border-graphite hover:border-venom-cyan/75 transition-all overflow-hidden group flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venom-cyan"
-                    >
-                      <div className="relative aspect-[16/9] w-full bg-obsidian overflow-hidden border-b border-graphite">
-                        <SafeArchiveImage
-                          src={project.image}
-                          alt={project.title}
-                          sizes="(max-width: 640px) 100vw, 25vw"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-card-dark/90 via-transparent to-transparent" />
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-bio-dark/90 border border-graphite font-mono text-[9px] text-venom-cyan uppercase">
-                          {project.industry}
-                        </span>
-                      </div>
-
-                      <div className="p-4 space-y-2 flex-1 flex flex-col justify-between w-full">
-                        <div className="space-y-1">
-                          <h3 className="font-display text-lg text-symbiote-white font-bold uppercase group-hover:text-venom-cyan transition-colors line-clamp-2 leading-tight">
-                            {project.title}
-                          </h3>
-                          <p className="font-sans text-[11px] text-text-secondary line-clamp-2">
-                            {project.tagline}
-                          </p>
-                        </div>
-
-                        <div className="pt-2 border-t border-graphite/60 flex items-center justify-between gap-2 font-mono text-[10px] text-text-muted">
-                          <span className="truncate">{project.platform}</span>
-                          <span className="text-venom-cyan font-bold shrink-0">
-                            INSPECT →
-                          </span>
-                        </div>
-                      </div>
-                    </button>
+                      project={project}
+                      variant="archive"
+                      onSelect={setSelectedProject}
+                    />
                   ))}
                 </div>
               </div>
@@ -410,7 +362,7 @@ export default function Gallery() {
             {filteredArtifacts.length > 0 && (
               <div className="space-y-4">
                 <div className="font-mono text-xs text-venom-cyan font-bold uppercase tracking-widest">
-                  // VISUAL &amp; GOVERNANCE ARTIFACTS ({filteredArtifacts.length})
+                  // ILLUSTRATIVE WORKFLOW &amp; CONCEPT VISUALS ({filteredArtifacts.length})
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {filteredArtifacts.map((item, idx) => (
@@ -425,12 +377,13 @@ export default function Gallery() {
                       className="group relative rounded-2xl bg-card-dark/90 border border-graphite overflow-hidden cursor-pointer hover:border-venom-cyan/80 transition-all duration-300 shadow-xl flex flex-col justify-between"
                     >
                       <div className={`relative w-full ${item.aspect} bg-obsidian overflow-hidden`}>
-                        <SafeArchiveImage
+                        <ProjectImageFrame
                           src={item.imageUrl}
                           alt={item.title}
                           sizes="(max-width: 1200px) 100vw, 33vw"
+                          classification="Illustrative Visual"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80 pointer-events-none" />
                         <div className="absolute inset-0 flex items-center justify-center bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity">
                           <div className="p-3.5 rounded-full bg-deep-blue text-symbiote-white shadow-2xl border border-venom-cyan">
                             <Maximize2 className="w-5 h-5 text-venom-cyan" />
@@ -445,7 +398,7 @@ export default function Gallery() {
                         <h3 className="font-display text-xl text-symbiote-white group-hover:text-venom-cyan transition-colors line-clamp-2 leading-tight">
                           {item.title}
                         </h3>
-                        <p className="font-sans text-[11px] text-text-secondary line-clamp-2">
+                        <p className="font-sans text-xs text-text-secondary line-clamp-2">
                           {item.description}
                         </p>
                       </div>

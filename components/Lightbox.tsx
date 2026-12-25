@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { GalleryItem } from "@/data/portfolioData";
@@ -14,6 +15,12 @@ interface LightboxProps {
 }
 
 export default function Lightbox({ item, items, onClose, onNavigate }: LightboxProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!item) return;
@@ -41,18 +48,19 @@ export default function Lightbox({ item, items, onClose, onNavigate }: LightboxP
     };
   }, [item, items, onClose, onNavigate]);
 
-  if (!item) return null;
+  if (!mounted) return null;
 
-  const currIdx = items.findIndex((i) => i.id === item.id);
+  const currIdx = item ? items.findIndex((i) => i.id === item.id) : -1;
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={item.title}
-        className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 md:p-8 bg-obsidian/95 backdrop-blur-2xl"
-      >
+      {item && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.title}
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 md:p-8 bg-obsidian/95 backdrop-blur-2xl"
+        >
         <div className="fixed inset-0" onClick={onClose} />
 
         {/* Close Button */}
@@ -104,6 +112,7 @@ export default function Lightbox({ item, items, onClose, onNavigate }: LightboxP
               alt={item.title}
               fill
               sizes="(max-width: 1280px) 100vw, 80vw"
+              unoptimized={item.imageUrl.toLowerCase().endsWith(".svg")}
               className="object-contain p-3 sm:p-4"
             />
           </div>
@@ -157,7 +166,9 @@ export default function Lightbox({ item, items, onClose, onNavigate }: LightboxP
             </div>
           </div>
         </motion.div>
-      </div>
-    </AnimatePresence>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 }

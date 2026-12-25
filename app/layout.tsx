@@ -26,22 +26,22 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "SKC's - Portfolio",
   description:
-    "Portfolio of Sai Kumar Chukka, Associate Project Manager and Business Analyst working across product, technology, software delivery and digital experiences.",
+    "Portfolio of Sai Kumar Chukka, Senior Business Analyst with 8 years of experience bridging Business Analysis, Product Thinking, and Project Delivery.",
   keywords: [
     "Sai Kumar Chukka",
-    "Associate Project Manager",
-    "Business Analyst",
-    "Product Management",
-    "Agile Scrum",
+    "Senior Business Analyst",
+    "Business Analysis",
+    "Product Thinking",
+    "Project Delivery",
     "Requirements Engineering",
-    "UAT Delivery",
-    "FinTech BA",
+    "BRD FRD",
+    "Stakeholder Collaboration",
   ],
   authors: [{ name: "Sai Kumar Chukka" }],
   openGraph: {
-    title: "Sai Kumar Chukka | Associate Project Manager & Business Analyst",
+    title: "Sai Kumar Chukka | Senior Business Analyst",
     description:
-      "Portfolio of Sai Kumar Chukka, Associate Project Manager and Business Analyst working across product, technology, software delivery and digital experiences.",
+      "Senior Business Analyst bridging Business Analysis, Product Thinking, and Project Delivery across 50+ portfolio projects.",
     url: "https://saikumarchukka.vercel.app",
     siteName: "Sai Kumar Chukka Portfolio",
     locale: "en_US",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sai Kumar Chukka | Associate Project Manager & Business Analyst",
+    title: "Sai Kumar Chukka | Senior Business Analyst",
     description:
-      "Associate Project Manager and Business Analyst working across product, technology, and agile software delivery.",
+      "Senior Business Analyst bridging Business Analysis, Product Thinking, and Project Delivery.",
   },
 };
 

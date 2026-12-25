@@ -87,7 +87,7 @@ export default function PhysicsLanyardCard() {
             />
             <text className="text-[7.6px] font-mono fill-symbiote-white tracking-widest uppercase font-bold">
               <textPath href="#circlePath">
-                BUSINESS ANALYSIS • PROJECT DELIVERY • AI GOVERNANCE •
+                BUSINESS ANALYSIS • PRODUCT THINKING • PROJECT DELIVERY •
               </textPath>
             </text>
           </svg>
@@ -224,7 +224,7 @@ export default function PhysicsLanyardCard() {
                       SAI
                     </span>
                     <span className="text-venom-cyan font-bold uppercase tracking-wider text-right">
-                      ASSOCIATE PM / BA
+                      SENIOR BUSINESS ANALYST
                     </span>
                   </div>
                 </div>

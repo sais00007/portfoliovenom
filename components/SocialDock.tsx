@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
-import { Mail, Linkedin, Github, Instagram, FileText, Send } from "lucide-react";
+import { Mail, Linkedin, FileText, Send } from "lucide-react";
 
 const dockLinks = [
   { label: "Email", href: personalInfo.socialLinks.email, icon: Mail },
   { label: "LinkedIn", href: personalInfo.socialLinks.linkedin, icon: Linkedin, external: true },
-  { label: "GitHub", href: personalInfo.socialLinks.github, icon: Github, external: true },
-  { label: "Instagram", href: personalInfo.socialLinks.instagram, icon: Instagram, external: true },
   { label: "Request CV", href: `${personalInfo.socialLinks.email}?subject=Resume%20Request`, icon: FileText },
   { label: "Contact", href: "#contact", icon: Send },
 ];

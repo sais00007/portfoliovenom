@@ -79,9 +79,9 @@ export default function Hero() {
               </div>
 
               {/* High-Impact Statement */}
-              <h3 className="font-display text-xl sm:text-3xl text-symbiote-white font-bold tracking-wide uppercase leading-snug drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+              <h2 className="font-display text-xl sm:text-3xl text-symbiote-white font-bold tracking-wide uppercase leading-snug drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
                 BRIDGING BUSINESS ANALYSIS, PRODUCT THINKING &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-venom-cyan to-electric-blue">PROJECT DELIVERY.</span>
-              </h3>
+              </h2>
 
               {/* Category Pills */}
               <div className="flex flex-wrap gap-2 pt-0.5 font-mono text-[10px] text-venom-cyan font-bold tracking-wider uppercase">

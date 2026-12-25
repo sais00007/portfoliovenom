@@ -86,7 +86,9 @@ export default function ProjectCard({
       : project.category;
 
   const statusLabel = project.engagementStatus || "Verified";
-  const imageLabel = project.imageClassification || "Illustrative Placeholder";
+  const imageLabel = project.imageClassification || "Conceptual Visual";
+  const imageAlt =
+    project.imageAlt || `${project.title} — ${project.industry || "Digital Product"} conceptual visual`;
 
   if (variant === "lead") {
     return (
@@ -97,58 +99,50 @@ export default function ProjectCard({
         transition={{ duration: 0.45 }}
         onClick={() => onSelect(project)}
         data-cursor="VIEW"
-        className="relative rounded-2xl bg-card-dark/95 border border-venom-cyan/50 hover:border-venom-cyan hover:shadow-[0_18px_46px_rgba(0,168,214,0.24)] transition-all duration-300 overflow-hidden cursor-pointer shadow-[0_12px_38px_rgba(0,168,214,0.12)] group grid grid-cols-1 lg:grid-cols-12"
+        className="relative rounded-2xl bg-card-dark/95 border border-venom-cyan/50 hover:border-venom-cyan hover:shadow-[0_18px_46px_rgba(0,168,214,0.24)] transition-all duration-300 overflow-hidden cursor-pointer shadow-[0_12px_38px_rgba(0,168,214,0.12)] group grid grid-cols-1 lg:grid-cols-12 items-stretch"
       >
-        <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[310px] lg:col-span-6 bg-obsidian overflow-hidden border-b lg:border-b-0 lg:border-r border-graphite">
-          <ProjectImageFrame
-            src={project.image}
-            alt={project.title}
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            classification={imageLabel}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-card-dark/90 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-            <span className="px-3 py-1 rounded-full bg-deep-blue/90 border border-venom-cyan font-mono text-[10px] text-symbiote-white uppercase tracking-wider font-bold">
-              PRIMARY CASE STUDY
-            </span>
-            <span
-              className={`px-3 py-1 rounded-full border font-mono text-[10px] uppercase tracking-wider font-bold ${getStatusBadgeClass(
-                statusLabel
-              )}`}
-            >
-              {statusLabel}
-            </span>
+        <div className="lg:col-span-6 bg-obsidian border-b lg:border-b-0 lg:border-r border-graphite flex items-center">
+          <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <ProjectImageFrame
+              src={project.image}
+              alt={imageAlt}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              classification={imageLabel}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-card-dark/45 via-transparent to-transparent pointer-events-none" />
           </div>
-          {project.image && (
-            <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-obsidian/85 border border-graphite font-mono text-[9px] text-text-secondary uppercase tracking-wider">
-              {imageLabel}
-            </span>
-          )}
         </div>
 
         <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-venom-cyan font-bold uppercase tracking-widest">
-                #{project.number} // {categoryLabel}
-              </span>
+          <div className="space-y-3.5">
+            {/* Status Badges (Separate from image — zero overlap) */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-deep-blue/90 border border-venom-cyan font-mono text-[10px] text-symbiote-white uppercase tracking-wider font-bold">
+                  PRIMARY CASE STUDY
+                </span>
+                <span
+                  className={`px-3 py-1 rounded-full border font-mono text-[10px] uppercase tracking-wider font-bold ${getStatusBadgeClass(
+                    statusLabel
+                  )}`}
+                >
+                  {statusLabel}
+                </span>
+              </div>
               <span className="w-8 h-8 rounded-full bg-bio-dark border border-venom-cyan/40 flex items-center justify-center text-venom-cyan group-hover:border-venom-cyan group-hover:bg-deep-blue/50 transition-colors shrink-0">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
 
-            <div>
-              <h3 className="font-display text-3xl sm:text-4xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight">
-                {project.title}
-              </h3>
-              {project.publicAlias && (
-                <p className="font-mono text-[11px] text-venom-cyan/90 uppercase tracking-wider mt-0.5">
-                  {project.publicAlias}
-                </p>
-              )}
+            <div className="font-mono text-[11px] text-venom-cyan font-bold uppercase tracking-widest">
+              #{project.number} // {categoryLabel}
             </div>
 
-            <p className="font-sans text-sm text-symbiote-white/85 leading-relaxed line-clamp-3">
+            <h3 className="font-display text-3xl sm:text-4xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight">
+              {project.title}
+            </h3>
+
+            <p className="font-sans text-sm text-symbiote-white/85 leading-relaxed">
               {project.tagline}
             </p>
           </div>
@@ -180,49 +174,41 @@ export default function ProjectCard({
         <div className="relative aspect-[16/9] w-full bg-obsidian overflow-hidden border-b border-graphite">
           <ProjectImageFrame
             src={project.image}
-            alt={project.title}
+            alt={imageAlt}
             sizes="(max-width: 768px) 100vw, 50vw"
             classification={imageLabel}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-85 pointer-events-none" />
-          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-deep-blue/90 border border-venom-cyan font-mono text-[9px] text-symbiote-white uppercase tracking-wider font-bold">
-              PRIMARY CASE STUDY
-            </span>
-            <span
-              className={`px-2.5 py-0.5 rounded-full border font-mono text-[9px] uppercase tracking-wider font-bold ${getStatusBadgeClass(
-                statusLabel
-              )}`}
-            >
-              {statusLabel}
-            </span>
-          </div>
-          {project.image && (
-            <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-obsidian/85 border border-graphite font-mono text-[9px] text-text-secondary uppercase tracking-wider">
-              {imageLabel}
-            </span>
-          )}
-          <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-bio-dark/90 border border-graphite flex items-center justify-center text-symbiote-white group-hover:border-venom-cyan group-hover:text-venom-cyan transition-colors">
-            <ArrowUpRight className="w-4 h-4" />
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-card-dark/45 via-transparent to-transparent pointer-events-none" />
         </div>
 
-        <div className="p-5 sm:p-6 space-y-3 flex-1 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="p-5 sm:p-6 space-y-3.5 flex-1 flex flex-col justify-between">
+          <div className="space-y-2.5">
+            {/* Status Badges Row (Clear of Image) */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="px-2.5 py-0.5 rounded-full bg-deep-blue/90 border border-venom-cyan font-mono text-[9px] text-symbiote-white uppercase tracking-wider font-bold">
+                  PRIMARY CASE STUDY
+                </span>
+                <span
+                  className={`px-2.5 py-0.5 rounded-full border font-mono text-[9px] uppercase tracking-wider font-bold ${getStatusBadgeClass(
+                    statusLabel
+                  )}`}
+                >
+                  {statusLabel}
+                </span>
+              </div>
+              <span className="w-7 h-7 rounded-full bg-bio-dark/90 border border-graphite flex items-center justify-center text-symbiote-white group-hover:border-venom-cyan group-hover:text-venom-cyan transition-colors shrink-0">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+
             <div className="font-mono text-[10px] text-venom-cyan/90 uppercase tracking-wider font-semibold">
               #{project.number} // {categoryLabel}
             </div>
-            <div>
-              <h3 className="font-display text-2xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight line-clamp-2">
-                {project.title}
-              </h3>
-              {project.publicAlias && (
-                <p className="font-mono text-[10px] text-venom-cyan/90 uppercase tracking-wider mt-0.5">
-                  {project.publicAlias}
-                </p>
-              )}
-            </div>
-            <p className="font-sans text-[13px] text-text-secondary line-clamp-2 leading-relaxed">
+            <h3 className="font-display text-2xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight">
+              {project.title}
+            </h3>
+            <p className="font-sans text-[13px] text-text-secondary leading-relaxed">
               {project.tagline}
             </p>
           </div>
@@ -249,41 +235,34 @@ export default function ProjectCard({
       <div className="relative aspect-[16/9] w-full bg-obsidian overflow-hidden border-b border-graphite/80">
         <ProjectImageFrame
           src={project.image}
-          alt={project.title}
+          alt={imageAlt}
           sizes={variant === "archive" ? "(max-width: 640px) 100vw, 33vw" : "(max-width: 640px) 100vw, 33vw"}
           classification={imageLabel}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-card-dark/90 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
-          <span
-            className={`px-2 py-0.5 rounded border font-mono text-[9px] uppercase font-bold ${getStatusBadgeClass(
-              statusLabel
-            )}`}
-          >
-            {statusLabel}
-          </span>
-        </div>
-        {project.image && (
-          <span className="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-graphite font-mono text-[8px] text-text-secondary uppercase tracking-wider">
-            {imageLabel}
-          </span>
-        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-card-dark/45 via-transparent to-transparent pointer-events-none" />
       </div>
 
       <div className="p-4 sm:p-5 space-y-2.5 flex-1 flex flex-col justify-between w-full">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className={`px-2.5 py-0.5 rounded-full border font-mono text-[9px] uppercase font-bold ${getStatusBadgeClass(
+                statusLabel
+              )}`}
+            >
+              {statusLabel}
+            </span>
+            <span className="font-mono text-[9px] text-text-muted uppercase tracking-wider">
+              {imageLabel}
+            </span>
+          </div>
           <p className="font-mono text-[10px] text-venom-cyan/85 uppercase line-clamp-1">
             {categoryLabel}
           </p>
-          <h4 className="font-display text-xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors line-clamp-1">
+          <h4 className="font-display text-xl text-symbiote-white font-bold tracking-wide uppercase group-hover:text-venom-cyan transition-colors leading-tight">
             {project.title}
           </h4>
-          {project.publicAlias && (
-            <p className="font-mono text-[9px] text-venom-cyan/90 uppercase">
-              {project.publicAlias}
-            </p>
-          )}
-          <p className="font-sans text-xs text-text-secondary line-clamp-2 leading-relaxed">
+          <p className="font-sans text-xs text-text-secondary leading-relaxed">
             {project.tagline}
           </p>
         </div>

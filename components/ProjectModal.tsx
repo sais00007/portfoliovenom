@@ -82,36 +82,45 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X className="w-5 h-5" />
             </button>
 
-            {/* Supporting Visual Header (Authenticity-labelled with loading & error fallback) */}
+            {/* Supporting Visual Header (Authenticity-labelled without overlapping image) */}
             {project.image && !imgError ? (
-              <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden border border-graphite bg-obsidian">
-                {!imgLoaded && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-br from-bio-dark via-card-dark to-obsidian animate-pulse"
+              <div className="rounded-xl overflow-hidden border border-graphite bg-obsidian">
+                <div className="relative w-full aspect-[16/9]">
+                  {!imgLoaded && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-br from-bio-dark via-card-dark to-obsidian animate-pulse"
+                    />
+                  )}
+                  <Image
+                    src={project.image}
+                    alt={
+                      project.imageAlt ||
+                      `${project.title} — ${project.industry || "Digital Product"} conceptual visual`
+                    }
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                    unoptimized={project.image.toLowerCase().endsWith(".svg")}
+                    onLoad={() => setImgLoaded(true)}
+                    onError={() => setImgError(true)}
+                    className={`object-cover object-center transition-opacity duration-300 brightness-95 ${
+                      imgLoaded ? "opacity-100" : "opacity-0"
+                    }`}
                   />
-                )}
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  unoptimized={project.image.toLowerCase().endsWith(".svg")}
-                  onLoad={() => setImgLoaded(true)}
-                  onError={() => setImgError(true)}
-                  className={`object-cover object-center transition-opacity duration-300 brightness-95 ${
-                    imgLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-card-dark/90 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-obsidian/90 border border-graphite font-mono text-[10px] text-text-secondary uppercase tracking-wider">
-                  VISUAL: {project.imageClassification || "Illustrative Placeholder"}
-                </span>
+                </div>
+                <div className="px-4 py-2 border-t border-graphite bg-bio-dark/90 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">
+                    VISUAL: {project.imageClassification || "Conceptual Visual"}
+                  </span>
+                  <span className="font-mono text-[10px] text-venom-cyan/90 uppercase tracking-wider">
+                    DOMAIN ILLUSTRATION (NOT AN APP SCREENSHOT)
+                  </span>
+                </div>
               </div>
             ) : (
               <div className="w-full rounded-xl border border-graphite bg-obsidian/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">
-                  VISUAL: {project.imageClassification || "Illustrative Placeholder"}
+                  VISUAL: {project.imageClassification || "Conceptual Visual"}
                 </span>
                 <span className="font-mono text-[10px] text-venom-cyan uppercase tracking-wider">
                   NO PRODUCT SCREENSHOT ATTACHED
@@ -337,7 +346,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* 8. Functional Workflows */}
               {project.functionalWorkflows && project.functionalWorkflows.length > 0 && (
-                <div className="p-5 rounded-xl bg-bio-dark border border-white/10 space-y-3">
+                <div className="p-5 rounded-xl bg-bio-dark border border-white/10 space-y-4">
                   <h3 className="font-display text-xl text-text-primary flex items-center gap-2 uppercase tracking-wide">
                     <Workflow className="w-4 h-4 text-venom-cyan" />
                     FUNCTIONAL WORKFLOWS
@@ -355,6 +364,28 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       </li>
                     ))}
                   </ul>
+                  {project.supportingDiagram && (
+                    <div className="rounded-xl overflow-hidden border border-graphite bg-obsidian">
+                      <div className="relative w-full aspect-[16/9]">
+                        <Image
+                          src={project.supportingDiagram}
+                          alt={
+                            project.supportingDiagramLabel ||
+                            `${project.title} supporting functional workflow diagram`
+                          }
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 800px"
+                          unoptimized={project.supportingDiagram.toLowerCase().endsWith(".svg")}
+                          className="object-contain object-center p-2"
+                        />
+                      </div>
+                      {project.supportingDiagramLabel && (
+                        <div className="px-4 py-2 border-t border-graphite bg-elevated-dark font-mono text-[10px] text-text-secondary uppercase tracking-wider">
+                          {project.supportingDiagramLabel}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="absTitle absDesc">
+  <title id="absTitle">AI-Powered Quotation Intelligence AI Middleware Functional Workflow</title>
+  <desc id="absDesc">Illustrative workflow diagram showing Email and Attachment Processing, OCR and AI Extraction, Business-Rule Validation, and Structured Output for Phase 1.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020303" />
+      <stop offset="50%" stop-color="#06141C" />
+      <stop offset="100%" stop-color="#020303" />
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#00A8D6" stop-opacity="0.20" />
+      <stop offset="65%" stop-color="#0077A8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#020303" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0077A8" />
+      <stop offset="100%" stop-color="#00A8D6" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#171A1A" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.65" />
+  <rect width="1200" height="675" fill="url(#cyanGlow)" />
+
+  <!-- Organic Symbiote Frame Accents -->
+  <path d="M 0 110 Q 180 65 340 130 T 760 115 T 1200 140" fill="none" stroke="#00A8D6" stroke-opacity="0.14" stroke-width="1.5" />
+  <path d="M 0 560 Q 260 610 520 545 T 960 570 T 1200 530" fill="none" stroke="#0077A8" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- Subtle Title Above Nodes (Clear of top-left card overlay badges) -->
+  <text x="600" y="138" text-anchor="middle" fill="#00A8D6" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2.2" opacity="0.9">
+    AI-POWERED QUOTATION ENQUIRY MIDDLEWARE — PHASE 1 WORKFLOW
+  </text>
+
+  <!-- Connector Line Between 4 Nodes -->
+  <line x1="295" y1="320" x2="345" y2="320" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" />
+  <polygon points="345,320 335,314 335,326" fill="#00A8D6" />
+
+  <line x1="575" y1="320" x2="625" y2="320" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" />
+  <polygon points="625,320 615,314 615,326" fill="#00A8D6" />
+
+  <line x1="855" y1="320" x2="905" y2="320" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" />
+  <polygon points="905,320 895,314 895,326" fill="#00A8D6" />
+
+  <!-- Stage 01 -->
+  <g transform="translate(64, 185)">
+    <rect width="231" height="270" rx="18" fill="#0D1010" stroke="#0077A8" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="0" y="0" width="231" height="4" rx="2" fill="#00A8D6" opacity="0.75" />
+    <rect x="20" y="24" width="64" height="24" rx="6" fill="#063447" stroke="#00A8D6" stroke-opacity="0.5" />
+    <text x="52" y="40" text-anchor="middle" fill="#00A8D6" font-family="monospace" font-size="12" font-weight="700">STEP 01</text>
+    <!-- Mail Icon -->
+    <rect x="20" y="68" width="44" height="32" rx="6" fill="#080A0A" stroke="#00A8D6" stroke-width="1.5" />
+    <polyline points="22,71 42,87 62,71" fill="none" stroke="#00A8D6" stroke-width="1.5" />
+    <text x="20" y="132" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Email &amp; Attachment</text>
+    <text x="20" y="154" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Processing</text>
+    <line x1="20" y1="176" x2="211" y2="176" stroke="#171A1A" stroke-width="1.5" />
+    <text x="20" y="202" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Inbound quotation emails</text>
+    <text x="20" y="224" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Multi-format attachments</text>
+    <text x="20" y="246" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Enquiry intake queue</text>
+  </g>
+
+  <!-- Stage 02 -->
+  <g transform="translate(344, 185)">
+    <rect width="231" height="270" rx="18" fill="#0D1010" stroke="#00A8D6" stroke-opacity="0.75" stroke-width="1.5" />
+    <rect x="0" y="0" width="231" height="4" rx="2" fill="#00A8D6" opacity="0.85" />
+    <rect x="20" y="24" width="64" height="24" rx="6" fill="#063447" stroke="#00A8D6" stroke-opacity="0.5" />
+    <text x="52" y="40" text-anchor="middle" fill="#00A8D6" font-family="monospace" font-size="12" font-weight="700">STEP 02</text>
+    <!-- Scan / OCR Icon -->
+    <rect x="20" y="68" width="44" height="32" rx="6" fill="#080A0A" stroke="#00A8D6" stroke-width="1.5" />
+    <line x1="27" y1="78" x2="57" y2="78" stroke="#00A8D6" stroke-width="1.5" />
+    <line x1="27" y1="86" x2="49" y2="86" stroke="#F2F4F1" stroke-width="1.5" />
+    <line x1="27" y1="93" x2="54" y2="93" stroke="#00A8D6" stroke-width="1.5" />
+    <text x="20" y="132" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">OCR &amp; AI</text>
+    <text x="20" y="154" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Data Extraction</text>
+    <line x1="20" y1="176" x2="211" y2="176" stroke="#171A1A" stroke-width="1.5" />
+    <text x="20" y="202" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Document text parsing</text>
+    <text x="20" y="224" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Specification extraction</text>
+    <text x="20" y="246" fill="#AEB5B5" font-family="sans-serif" font-size="13">• AI-assisted mapping</text>
+  </g>
+
+  <!-- Stage 03 -->
+  <g transform="translate(624, 185)">
+    <rect width="231" height="270" rx="18" fill="#0D1010" stroke="#00A8D6" stroke-opacity="0.75" stroke-width="1.5" />
+    <rect x="0" y="0" width="231" height="4" rx="2" fill="#00A8D6" opacity="0.85" />
+    <rect x="20" y="24" width="64" height="24" rx="6" fill="#063447" stroke="#00A8D6" stroke-opacity="0.5" />
+    <text x="52" y="40" text-anchor="middle" fill="#00A8D6" font-family="monospace" font-size="12" font-weight="700">STEP 03</text>
+    <!-- Rules / Check Icon -->
+    <rect x="20" y="68" width="44" height="32" rx="6" fill="#080A0A" stroke="#00A8D6" stroke-width="1.5" />
+    <polyline points="32,85 39,92 53,77" fill="none" stroke="#00A8D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="20" y="132" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Business-Rule</text>
+    <text x="20" y="154" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Validation</text>
+    <line x1="20" y1="176" x2="211" y2="176" stroke="#171A1A" stroke-width="1.5" />
+    <text x="20" y="202" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Rule-based checks</text>
+    <text x="20" y="224" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Field standardisation</text>
+    <text x="20" y="246" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Exception flagging</text>
+  </g>
+
+  <!-- Stage 04 -->
+  <g transform="translate(904, 185)">
+    <rect width="232" height="270" rx="18" fill="#0D1010" stroke="#00A8D6" stroke-opacity="0.95" stroke-width="1.75" />
+    <rect x="0" y="0" width="232" height="4" rx="2" fill="#00A8D6" />
+    <rect x="20" y="24" width="64" height="24" rx="6" fill="#063447" stroke="#00A8D6" stroke-opacity="0.6" />
+    <text x="52" y="40" text-anchor="middle" fill="#00A8D6" font-family="monospace" font-size="12" font-weight="700">STEP 04</text>
+    <!-- Output Table Icon -->
+    <rect x="20" y="68" width="44" height="32" rx="6" fill="#080A0A" stroke="#00A8D6" stroke-width="1.5" />
+    <line x1="20" y1="80" x2="64" y2="80" stroke="#00A8D6" stroke-width="1.2" />
+    <line x1="36" y1="80" x2="36" y2="100" stroke="#00A8D6" stroke-width="1.2" />
+    <text x="20" y="132" fill="#F2F4F1" font-family="sans-serif" font-size="18" font-weight="700">Structured Output</text>
+    <text x="20" y="154" fill="#00A8D6" font-family="sans-serif" font-size="16" font-weight="700">&amp; Phase 1 Handover</text>
+    <line x1="20" y1="176" x2="212" y2="176" stroke="#171A1A" stroke-width="1.5" />
+    <text x="20" y="202" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Standardised enquiry data</text>
+    <text x="20" y="224" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Clickable prototype flows</text>
+    <text x="20" y="246" fill="#AEB5B5" font-family="sans-serif" font-size="13">• Phase 1 delivered</text>
+  </g>
+
+  <!-- Bottom Meta Caption (Clear of card overlay corners) -->
+  <text x="600" y="510" text-anchor="middle" fill="#AEB5B5" font-family="monospace" font-size="12" letter-spacing="1.4" opacity="0.85">
+    DISCOVERY • FUNCTIONAL SPECS • CLICKABLE PROTOTYPES • PHASE 1 DELIVERED
+  </text>
+</svg>

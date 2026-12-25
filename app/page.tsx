@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { MotionConfig } from "framer-motion";
 import VenomScrollCanvas from "@/components/VenomScrollCanvas";
 import CustomCursor from "@/components/CustomCursor";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -14,6 +15,7 @@ import Experience from "@/components/Experience";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
 import SocialDock from "@/components/SocialDock";
+import FloatingTopButton from "@/components/FloatingTopButton";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -31,7 +33,17 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-obsidian text-text-primary overflow-x-hidden selection:bg-accent-blue selection:text-white xl:pl-24 2xl:pl-0">
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-obsidian focus:border focus:border-venom-cyan focus:text-venom-cyan focus:font-mono focus:text-xs"
+      >
+        Skip to main content
+      </a>
+      <main
+        id="main-content"
+        className="relative min-h-screen bg-obsidian text-text-primary overflow-x-hidden selection:bg-accent-blue selection:text-white xl:pl-24 2xl:pl-0"
+      >
       {/* Dynamic Custom Symbiote Cursor */}
       <CustomCursor />
 
@@ -61,9 +73,11 @@ export default function Home() {
       <Gallery />
       <Contact />
 
-      {/* Floating Bottom Social Dock & Minimal Footer */}
+      {/* Floating Social Dock, Scroll-to-Top Control & Minimal Footer */}
       <SocialDock />
+      <FloatingTopButton />
       <Footer />
-    </main>
+      </main>
+    </MotionConfig>
   );
 }

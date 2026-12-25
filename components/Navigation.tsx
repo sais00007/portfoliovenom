@@ -10,7 +10,7 @@ const navItems = [
   { label: "LEADERSHIP", href: "#awards" },
   { label: "SKILLS", href: "#skills" },
   { label: "EXPERIENCE", href: "#experience" },
-  { label: "GALLERY", href: "#gallery" },
+  { label: "ARCHIVE", href: "#gallery" },
   { label: "CONTACT", href: "#contact" },
 ];
 
@@ -47,13 +47,18 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", onKeyDown);
     } else {
       document.body.style.overflow = "";
     }
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileMenuOpen]);
 

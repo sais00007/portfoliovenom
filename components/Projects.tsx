@@ -62,7 +62,7 @@ export default function Projects() {
           </div>
         ) : (
           <div className="space-y-10">
-            {/* A. PRIMARY CASE STUDIES (MBM, ABS, Drinkfinda) */}
+            {/* A. PRIMARY CASE STUDIES */}
             {leadProject && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">

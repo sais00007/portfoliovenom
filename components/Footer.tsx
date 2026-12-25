@@ -1,35 +1,60 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
 
-export default function Footer() {
-  const [time, setTime] = useState("");
-  const [mounted, setMounted] = useState(false);
+function formatLocalSystemClock(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const hours = pad(date.getHours());
+  const minutes = pad(date.getMinutes());
+  const seconds = pad(date.getSeconds());
+
+  const offsetTotalMinutes = -date.getTimezoneOffset();
+  const sign = offsetTotalMinutes >= 0 ? "+" : "-";
+  const absMinutes = Math.abs(offsetTotalMinutes);
+  const offsetHours = pad(Math.floor(absMinutes / 60));
+  const offsetMins = pad(absMinutes % 60);
+
+  return {
+    year: date.getFullYear(),
+    timeString: `${hours}:${minutes}:${seconds} GMT${sign}${offsetHours}:${offsetMins}`,
+  };
+}
+
+function FooterSystemTelemetry() {
+  const [clock, setClock] = useState<{ year: number | null; timeString: string }>({
+    year: null,
+    timeString: "",
+  });
 
   useEffect(() => {
-    setMounted(true);
-    const updateTime = () => {
-      const now = new Date();
-      setTime(
-        now.toLocaleTimeString("en-US", {
-          hour12: false,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          timeZoneName: "short",
-        })
-      );
+    const tick = () => {
+      setClock(formatLocalSystemClock(new Date()));
     };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    tick();
+    const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const displayYear = clock.year ?? new Date().getFullYear();
 
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-text-muted">
+      <div suppressHydrationWarning>
+        © {displayYear} SAI KUMAR CHUKKA. ALL RIGHTS RESERVED.
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="flex items-center gap-1.5 text-venom-cyan" suppressHydrationWarning>
+          <span className="w-2 h-2 rounded-full bg-venom-cyan animate-pulse" />
+          SYS.TIME: {clock.timeString || "--:--:-- GMT"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function Footer() {
   return (
     <footer className="bg-obsidian border-t border-graphite py-12 sm:py-16 pb-24 sm:pb-28 xl:pb-16 text-text-secondary relative z-10">
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-8 sm:space-y-12">
@@ -54,33 +79,13 @@ export default function Footer() {
             <a href="#awards" className="hover:text-venom-cyan transition-colors">Leadership</a>
             <a href="#skills" className="hover:text-venom-cyan transition-colors">Skills</a>
             <a href="#experience" className="hover:text-venom-cyan transition-colors">Experience</a>
+            <a href="#gallery" className="hover:text-venom-cyan transition-colors">Archive</a>
             <a href="#contact" className="hover:text-venom-cyan transition-colors">Contact</a>
           </div>
-
-          {/* Back To Top Button */}
-          <button
-            onClick={scrollToTop}
-            aria-label="Back to Top"
-            className="flex items-center gap-2 p-3 rounded-xl bg-card-dark border border-graphite text-symbiote-white hover:border-venom-cyan hover:text-venom-cyan transition-colors self-start md:self-auto font-mono text-xs"
-          >
-            <span>TOP</span>
-            <ArrowUp className="w-4 h-4" />
-          </button>
         </div>
 
-        {/* Technical Footer Details */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-text-muted">
-          <div>
-            © 2026 SAI KUMAR CHUKKA. ALL RIGHTS RESERVED.
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="flex items-center gap-1.5 text-venom-cyan" suppressHydrationWarning>
-              <span className="w-2 h-2 rounded-full bg-venom-cyan animate-pulse" />
-              SYS.TIME: {mounted && time ? time : "LIVE"}
-            </span>
-          </div>
-        </div>
+        {/* Dynamic Copyright & Isolated Live Local System Clock */}
+        <FooterSystemTelemetry />
       </div>
     </footer>
   );

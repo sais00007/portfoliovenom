@@ -145,17 +145,18 @@ export default function HowIWork() {
                     {stage.description}
                   </p>
                   {isActive && (
-                    <div className="mt-3 pt-3 border-t border-graphite/70 space-y-2.5">
+                    <div className="mt-4 pt-4 border-t border-graphite/70 space-y-3">
                       <p className="font-sans text-[13px] text-symbiote-white/90 leading-relaxed">
                         {stage.detail}
                       </p>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-2.5">
                         {stage.activities.map((act) => (
                           <span
                             key={act}
-                            className="px-2.5 py-1 rounded bg-obsidian border border-graphite font-mono text-[10px] text-venom-cyan"
+                            className="px-3 py-1.5 rounded-lg bg-obsidian border border-graphite font-mono text-[11px] text-symbiote-white inline-flex items-center gap-1.5"
                           >
-                            {act}
+                            <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan shrink-0" />
+                            <span>{act}</span>
                           </span>
                         ))}
                       </div>
@@ -166,32 +167,38 @@ export default function HowIWork() {
             })}
           </div>
 
-          {/* Active Stage Expanded Detail Strip (Desktop & Tablet) */}
-          <div className="hidden md:flex rounded-2xl bg-card-dark/95 border border-venom-cyan/40 p-6 flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xl">
-            <div className="flex items-start lg:items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-obsidian border border-venom-cyan flex items-center justify-center text-venom-cyan shrink-0">
-                <ActiveStageIcon className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-mono text-[10px] text-venom-cyan font-bold uppercase tracking-widest">
-                  STAGE {activeStage.step} // {activeStage.title}
+          {/* Active Stage Expanded Detail Panel (Desktop & Tablet) */}
+          <div className="hidden md:block rounded-2xl bg-card-dark/95 border border-venom-cyan/40 p-7 lg:p-9 shadow-xl">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-12 items-start">
+              {/* Left Column: Stage Icon, Identifier & Description */}
+              <div className="md:col-span-6 flex items-start gap-4 sm:gap-5">
+                <div className="w-12 h-12 rounded-xl bg-obsidian border border-venom-cyan flex items-center justify-center text-venom-cyan shrink-0 mt-0.5 shadow-[0_0_15px_rgba(0,168,214,0.2)]">
+                  <ActiveStageIcon className="w-5 h-5" />
                 </div>
-                <p className="font-sans text-sm text-symbiote-white/90 leading-relaxed max-w-2xl">
-                  {activeStage.detail}
-                </p>
+                <div className="space-y-2 min-w-0">
+                  <div className="font-mono text-xs text-venom-cyan font-bold uppercase tracking-widest">
+                    STAGE {activeStage.step} // {activeStage.title}
+                  </div>
+                  <p className="font-sans text-sm sm:text-[15px] text-symbiote-white/90 leading-relaxed max-w-xl">
+                    {activeStage.detail}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end">
-              {activeStage.activities.map((act) => (
-                <span
-                  key={act}
-                  className="px-2.5 py-1 rounded-lg bg-obsidian border border-graphite font-mono text-[11px] text-symbiote-white flex items-center gap-1.5"
-                >
-                  <span className="w-1 h-1 rounded-full bg-venom-cyan" />
-                  <span>{act}</span>
-                </span>
-              ))}
+              {/* Right Column: Spacious Activity Tags Grid */}
+              <div className="md:col-span-6 md:border-l md:border-graphite/70 md:pl-8 lg:pl-10">
+                <div className="flex flex-wrap gap-3">
+                  {activeStage.activities.map((act) => (
+                    <span
+                      key={act}
+                      className="px-4 py-2.5 rounded-xl bg-obsidian border border-graphite hover:border-venom-cyan/40 transition-colors font-mono text-xs text-symbiote-white inline-flex items-center gap-2"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-venom-cyan shrink-0" />
+                      <span>{act}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

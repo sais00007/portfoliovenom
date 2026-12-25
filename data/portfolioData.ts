@@ -17,6 +17,7 @@ export type EngagementStatus =
 export type ImageClassification =
   | "Actual Product Screenshot"
   | "Approved Project Photograph"
+  | "Conceptual Visual"
   | "Illustrative Workflow Diagram"
   | "Illustrative Placeholder";
 
@@ -33,6 +34,7 @@ export const ARCHIVE_CATEGORY_FILTERS: ArchiveCategoryFilter[] = [
 
 export interface Project {
   id: string;
+  internalCode?: string;
   number: string;
   title: string;
   publicAlias?: string;
@@ -62,7 +64,10 @@ export interface Project {
   metrics: { label: string; value: string }[];
   technologies: string[];
   image: string;
+  imageAlt?: string;
   imageClassification?: ImageClassification;
+  supportingDiagram?: string;
+  supportingDiagramLabel?: string;
 }
 
 export interface ExperienceItem {
@@ -78,9 +83,11 @@ export interface ExperienceItem {
 }
 
 export interface SkillCategory {
+  number: string;
   category: string;
   description: string;
-  skills: { name: string; tags: string[] }[];
+  icon: "Network" | "Database" | "Cloud" | "Sparkles" | "Layers";
+  tags: string[];
 }
 
 export interface ExpertiseItem {
@@ -450,8 +457,9 @@ export const leadershipCapabilities: LeadershipCapability[] = [
 export const projectsData: Project[] = [
   {
     id: "mobility-budget-management",
+    internalCode: "MBM",
     number: "01",
-    title: "MOBILITY BUDGET MANAGEMENT (MBM)",
+    title: "Mobility & Sustainability Platform",
     category: "SAAS & ENTERPRISE / MULTI-PLATFORM COORDINATION",
     categories: ["SaaS & Enterprise", "Mobile Applications"],
     industry: "Mobility & Sustainability",
@@ -459,19 +467,19 @@ export const projectsData: Project[] = [
     featured: true,
     publishable: true,
     verificationStatus: "verified",
-    engagementStatus: "Ongoing",
+    engagementStatus: "Delivered",
     tagline:
       "Multi-tenant mobility management and sustainability SaaS PWA across ~2.5 years, with broader BA and PM coordination in the final 1.5 years.",
     overview:
-      "Long-term ongoing engagement of approximately 2.5 years on a multi-tenant mobility management and sustainability SaaS Progressive Web Application. Handled Business Analysis throughout, and expanded into broader BA and Project Manager coordination responsibilities during the final 1.5 years across web, Android, and iOS delivery teams.",
+      "Long-term engagement of approximately 2.5 years delivered on a multi-tenant mobility management and sustainability SaaS Progressive Web Application. Handled Business Analysis throughout, and expanded into broader BA and Project Manager coordination responsibilities during the final 1.5 years across web, Android, and iOS delivery teams.",
     role: "Business Analyst & Delivery Coordination (Broader BA + PM Scope in Final 1.5 Yrs)",
     timeline: "~2.5 Years Overall (Final 1.5 Yrs Broader BA + PM Scope)",
     ownershipBoundary:
       "Functional requirements, client communication, and delivery coordination across Web, Android, and iOS teams. Does not imply technical architecture ownership or independent QA execution.",
     businessProblem:
-      "Supporting multi-tenant corporate mobility budgets and sustainability workflows required consistent functional specifications, cross-platform parity across web, Android, and iOS teams, and structured ongoing client alignment.",
+      "Supporting multi-tenant corporate mobility allowance and sustainability workflows required consistent functional specifications, cross-platform parity across web, Android, and iOS teams, and structured ongoing client alignment.",
     keyRequirements: [
-      "Multi-tenant mobility budget and sustainability functional scope",
+      "Multi-tenant mobility allowance and sustainability functional scope",
       "Cross-platform functional alignment across Web, Android, and iOS teams",
       "Client communication, requirement clarification, and scope discussions",
       "Delivery coordination, QA coordination, and stakeholder alignment"
@@ -487,7 +495,7 @@ export const projectsData: Project[] = [
       "Supported sprint/milestone tracking, QA coordination, and cross-functional stakeholder alignment."
     ],
     functionalWorkflows: [
-      "Multi-tenant corporate mobility budget rules and employee-tier workflows",
+      "Multi-tenant corporate mobility rules and employee-tier workflows",
       "Sustainability tracking and reporting requirement flows",
       "Cross-platform parity reviews across Web PWA, Android, and iOS builds",
       "Ongoing enhancement prioritisation and UAT coordination cycles"
@@ -497,7 +505,7 @@ export const projectsData: Project[] = [
     technicalContext:
       "Multi-Tenant SaaS Progressive Web Application (PWA) with coordinated Web, Android, and iOS delivery tracks.",
     contributions: [
-      "Managed client communication and functional requirements across an ~2.5-year ongoing engagement.",
+      "Managed client communication and functional requirements across the ~2.5-year engagement.",
       "Handled broader BA and PM coordination responsibilities during the final 1.5 years.",
       "Coordinated delivery alignment across Web, Android, and iOS teams.",
       "Supported delivery coordination, QA coordination, and stakeholder alignment."
@@ -505,32 +513,34 @@ export const projectsData: Project[] = [
     challenges:
       "Balancing evolving multi-tenant client requirements while keeping parallel Web, Android, and iOS delivery teams aligned without scope drift.",
     outcome:
-      "Ongoing multi-tenant SaaS PWA engagement with sustained functional clarity and coordinated Web, Android, and iOS delivery.",
+      "Delivered multi-tenant SaaS PWA engagement with sustained functional clarity and coordinated Web, Android, and iOS delivery.",
     metrics: [
       { label: "Overall Engagement", value: "~2.5 Years" },
       { label: "Broader BA + PM Scope", value: "Final 1.5 Yrs" },
       { label: "Coordinated Teams", value: "Web • Android • iOS" }
     ],
     technologies: ["SaaS PWA", "Web", "Android", "iOS", "Jira"],
-    image: "/images/project_fintech.jpg",
-    imageClassification: "Illustrative Placeholder"
+    image: "/images/projects/mobility-sustainability-platform.jpg",
+    imageAlt: "Conceptual visual of connected electric transit and sustainable urban mobility for Mobility & Sustainability Platform",
+    imageClassification: "Conceptual Visual"
   },
   {
     id: "abs-asian-bulk-sacks",
+    internalCode: "ABS",
     number: "02",
-    title: "ASIA BULK SACKS (ABS)",
+    title: "AI-Powered Quotation Intelligence",
     category: "AI & AUTOMATION / BUSINESS SOLUTIONS",
     categories: ["AI & Automation", "Business Solutions"],
-    industry: "Manufacturing & Industrial Operations",
+    industry: "Industrial Packaging & AI Workflows",
     platform: "AI-Powered Middleware",
     featured: true,
     publishable: true,
     verificationStatus: "verified",
-    engagementStatus: "Phase 1 Delivered",
+    engagementStatus: "Delivered",
     tagline:
-      "~7-month engagement covering discovery, POC, and Phase 1 delivery of AI-powered middleware for quotation enquiry processing.",
+      "~7-month engagement covering discovery, POC, and Phase 1 delivery of AI-powered middleware for industrial bulk sack quotation enquiries.",
     overview:
-      "Approximately 7-month engagement spanning business discovery, Proof of Concept (POC), and Phase 1 development of an AI-powered middleware solution for quotation enquiry processing. Phase 1 has been delivered.",
+      "Approximately 7-month engagement spanning business discovery, Proof of Concept (POC), and Phase 1 development of an AI-powered middleware solution for processing industrial bulk packaging quotation enquiries. Phase 1 has been delivered.",
     role: "Business Analyst (Discovery, Prototyping & Phase 1 Functional Coordination)",
     timeline: "~7 Months (Discovery, POC & Phase 1 Delivered)",
     ownershipBoundary:
@@ -577,14 +587,17 @@ export const projectsData: Project[] = [
       { label: "Phase 1 Status", value: "Delivered" }
     ],
     technologies: [],
-    image: "/images/abs-workflow-illustration.svg",
-    imageClassification: "Illustrative Workflow Diagram"
+    image: "/images/projects/ai-quotation-intelligence.jpg",
+    imageAlt: "Conceptual visual of industrial FIBC bulk sacks with optical document inspection for AI-Powered Quotation Intelligence",
+    imageClassification: "Conceptual Visual",
+    supportingDiagram: "/images/projects/ai-quotation-workflow.svg",
+    supportingDiagramLabel: "Illustrative Workflow Diagram — Phase 1 Email Intake, OCR/AI Extraction & Business-Rule Validation"
   },
   {
     id: "drinkfinda",
+    internalCode: "Drinkfinda / Doozzy",
     number: "03",
-    title: "DRINKFINDA",
-    publicAlias: "Formerly known as Doozzy",
+    title: "Multi-Seller Commerce Platform",
     category: "E-COMMERCE & MARKETPLACES / SAAS PWA",
     categories: ["E-commerce & Marketplaces", "SaaS & Enterprise"],
     industry: "E-Commerce & Marketplace",
@@ -592,36 +605,36 @@ export const projectsData: Project[] = [
     featured: true,
     publishable: true,
     verificationStatus: "verified",
-    engagementStatus: "Ongoing",
+    engagementStatus: "Delivered",
     tagline:
-      "Live multi-seller marketplace PWA (formerly Doozzy); handling independent functional discussions, prioritisation, and client coordination in the ongoing enhancement phase.",
+      "Live multi-seller marketplace PWA; handled independent functional discussions, prioritisation, and client coordination across enhancement delivery.",
     overview:
-      "Long-term engagement on a live multi-seller marketplace Progressive Web Application (formerly known as Doozzy, maintained as one unified product record). Currently leading independent functional discussions, requirement analysis, prioritisation, client coordination, and delivery tracking during the ongoing enhancement phase.",
+      "Long-term engagement on a live multi-seller marketplace Progressive Web Application maintained as one unified product record. Led independent functional discussions, requirement analysis, prioritisation, client coordination, and delivery tracking through delivered enhancement cycles.",
     role: "Business Analyst (Functional Discussions, Prioritisation & Client Coordination)",
-    timeline: "Live Product — Ongoing Enhancement Phase",
+    timeline: "Live Product — Enhancement Delivery",
     ownershipBoundary:
       "Independent functional discussions, requirement analysis, prioritisation, client coordination, and delivery tracking. Does not imply technical implementation ownership.",
     businessProblem:
-      "Sustaining a live multi-seller marketplace PWA through ongoing enhancement cycles requires clear functional scoping, stakeholder prioritisation, and continuous delivery tracking.",
+      "Sustaining a live multi-seller marketplace PWA through structured enhancement cycles required clear functional scoping, stakeholder prioritisation, and continuous delivery tracking.",
     keyRequirements: [
       "Independent functional discussions and requirement clarification",
       "Enhancement scoping and feature prioritisation for a live multi-seller PWA",
-      "Direct client coordination during ongoing enhancement cycles",
+      "Direct client coordination across enhancement delivery cycles",
       "Delivery tracking across cross-functional contributors"
     ],
     baResponsibilities: [
-      "Lead independent functional discussions to define enhancement requirements.",
-      "Analyse multi-seller marketplace rules and prepare clear functional specifications.",
-      "Support backlog prioritisation aligned with client goals."
+      "Led independent functional discussions to define enhancement requirements.",
+      "Analysed multi-seller marketplace rules and prepared clear functional specifications.",
+      "Supported backlog prioritisation aligned with client goals."
     ],
     pmCoordinationResponsibilities: [
-      "Coordinate ongoing client communication, feedback reviews, and scope discussions.",
-      "Track delivery progress and follow-ups across enhancement iterations."
+      "Coordinated client communication, feedback reviews, and scope discussions.",
+      "Tracked delivery progress and follow-ups across enhancement iterations."
     ],
     functionalWorkflows: [
       "Multi-seller marketplace functional enhancement analysis",
       "Client review and feature prioritisation workflow",
-      "Ongoing enhancement delivery tracking on a live PWA"
+      "Structured enhancement delivery tracking on a live PWA"
     ],
     solution:
       "Established clear functional ownership of enhancement discussions, prioritisation, and delivery tracking while keeping the live marketplace roadmap aligned with client priorities.",
@@ -629,36 +642,38 @@ export const projectsData: Project[] = [
       "Live Multi-Seller Marketplace Progressive Web Application (PWA).",
     contributions: [
       "Handled independent functional discussions and requirement analysis for live marketplace enhancements.",
-      "Managed client coordination, prioritisation, and scope alignment during the ongoing enhancement phase.",
+      "Managed client coordination, prioritisation, and scope alignment through enhancement delivery.",
       "Tracked delivery progress across cross-functional teams."
     ],
     challenges:
       "Prioritising enhancements on a live multi-seller marketplace while preserving consistency across existing seller and buyer workflows.",
     outcome:
-      "Live multi-seller marketplace PWA with structured functional coordination and ongoing enhancement delivery tracking.",
+      "Live multi-seller marketplace PWA with structured functional coordination and delivered enhancement iterations.",
     metrics: [
       { label: "Product State", value: "Live PWA" },
-      { label: "Former Name", value: "Doozzy" },
-      { label: "Current Phase", value: "Ongoing Enhancements" }
+      { label: "Marketplace Model", value: "Multi-Seller" },
+      { label: "Delivery Status", value: "Delivered" }
     ],
     technologies: [],
-    image: "",
-    imageClassification: "Illustrative Placeholder"
+    image: "/images/projects/multi-seller-commerce-platform.jpg",
+    imageAlt: "Conceptual visual of curated multi-seller digital commerce packaging on dark studio plinths",
+    imageClassification: "Conceptual Visual"
   },
   {
     id: "fadeout",
+    internalCode: "Fadeout",
     number: "04",
-    title: "FADEOUT",
+    title: "Social Event Experience Platform",
     category: "MOBILE APPLICATIONS / BUSINESS SOLUTIONS",
     categories: ["Mobile Applications", "Business Solutions"],
-    industry: "Digital Product",
+    industry: "Social Events & Mobile Experiences",
     platform: "Web & Mobile",
     featured: false,
     publishable: true,
     verificationStatus: "verified",
     engagementStatus: "Delivered",
-    tagline: "BA and delivery coordination across requirements, change requests, QA coordination, and client communication.",
-    overview: "Handled requirements discovery, sprint tracking, QA coordination, and client updates across delivery cycles.",
+    tagline: "BA and delivery coordination for a social event experience product across requirements, change requests, QA coordination, and client communication.",
+    overview: "Handled requirements discovery, sprint tracking, QA coordination, and client updates across delivery cycles for a social event management and mobile application experience.",
     role: "BA & Delivery Coordination",
     timeline: "",
     ownershipBoundary: "Requirement specifications, change request scoping, QA coordination, and client communication.",
@@ -687,23 +702,25 @@ export const projectsData: Project[] = [
     outcome: "Supported structured project delivery and client alignment.",
     metrics: [],
     technologies: ["Jira"],
-    image: "/images/project_ai.jpg",
-    imageClassification: "Illustrative Placeholder"
+    image: "/images/projects/social-event-experience.jpg",
+    imageAlt: "Conceptual visual of an evening social event and community lounge experience",
+    imageClassification: "Conceptual Visual"
   },
   {
     id: "omzaira",
+    internalCode: "Omzaira",
     number: "05",
-    title: "OMZAIRA",
+    title: "Enterprise Operations Platform",
     category: "BUSINESS SOLUTIONS / E-COMMERCE & PROJECT RECOVERY",
     categories: ["Business Solutions", "E-commerce & Marketplaces"],
-    industry: "E-Commerce & Web",
+    industry: "Enterprise Operations & Web Systems",
     platform: "Web Application",
     featured: false,
     publishable: true,
     verificationStatus: "verified",
     engagementStatus: "Delivered",
-    tagline: "Recovery support on a delayed project by diagnosing bottlenecks, reprioritising tasks, and improving team coordination.",
-    overview: "Joined an ongoing delayed project to help diagnose bottlenecks, realign development tasks, stabilise client communication, and hand back cleanly.",
+    tagline: "Recovery support on a delayed enterprise operations project by diagnosing bottlenecks, reprioritising tasks, and improving team coordination.",
+    overview: "Joined an ongoing delayed enterprise operations platform to help diagnose bottlenecks, realign development tasks, stabilise client communication, and hand back cleanly.",
     role: "Business Analyst (Delivery Recovery Support)",
     timeline: "",
     ownershipBoundary: "Requirement audit, task reprioritisation support, and delivery coordination during recovery.",
@@ -731,23 +748,25 @@ export const projectsData: Project[] = [
     outcome: "Stabilised delivery tracking and handed the project back cleanly to the primary team.",
     metrics: [],
     technologies: ["Jira"],
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
-    imageClassification: "Illustrative Placeholder"
+    image: "/images/projects/enterprise-operations-platform.jpg",
+    imageAlt: "Conceptual visual of connected enterprise operational modules and structured workflows",
+    imageClassification: "Conceptual Visual"
   },
   {
     id: "myrix",
+    internalCode: "Myrix",
     number: "06",
-    title: "MYRIX",
+    title: "Mobile Service Platform",
     category: "MOBILE APPLICATIONS / RELEASE COORDINATION",
     categories: ["Mobile Applications", "Business Solutions"],
-    industry: "Digital Product",
+    industry: "Mobile Service Discovery",
     platform: "Web & Mobile",
     featured: false,
     publishable: true,
     verificationStatus: "verified",
-    engagementStatus: "Phase 1 Delivered",
-    tagline: "Release readiness and QA coordination near Phase 1 go-live, tracking client dependencies.",
-    overview: "Supported Phase 1 go-live readiness by coordinating final UAT checks, bug triage follow-ups, and client sign-off dependencies.",
+    engagementStatus: "Delivered",
+    tagline: "Release readiness and QA coordination near Phase 1 go-live for a mobile service discovery platform, tracking client dependencies.",
+    overview: "Supported Phase 1 go-live readiness on a mobile-first business listing and service discovery application by coordinating final UAT checks, bug triage follow-ups, and client sign-off dependencies.",
     role: "Business Analyst (Release Coordination)",
     timeline: "",
     ownershipBoundary: "Release readiness coordination, UAT follow-ups, and client dependency tracking for Phase 1.",
@@ -775,8 +794,9 @@ export const projectsData: Project[] = [
     outcome: "Supported Phase 1 release readiness and client sign-off.",
     metrics: [],
     technologies: ["Jira"],
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop",
-    imageClassification: "Illustrative Placeholder"
+    image: "/images/projects/mobile-service-platform.jpg",
+    imageAlt: "Conceptual visual of a sleek dark smartphone with service discovery ripples",
+    imageClassification: "Conceptual Visual"
   },
   // Internal / Pending Verification Supporting Records (retained in structure; hidden from public case study showcase until verified)
   {
@@ -804,7 +824,7 @@ export const projectsData: Project[] = [
     outcome: "",
     metrics: [],
     technologies: [],
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop",
+    image: "",
     imageClassification: "Illustrative Placeholder"
   },
   {
@@ -832,7 +852,7 @@ export const projectsData: Project[] = [
     outcome: "",
     metrics: [],
     technologies: [],
-    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1200&auto=format&fit=crop",
+    image: "",
     imageClassification: "Illustrative Placeholder"
   },
   {
@@ -860,7 +880,7 @@ export const projectsData: Project[] = [
     outcome: "",
     metrics: [],
     technologies: [],
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop",
+    image: "",
     imageClassification: "Illustrative Placeholder"
   },
   {
@@ -1105,7 +1125,7 @@ export const experienceData: ExperienceItem[] = [
       "Mentor approximately 10–15 junior Business Analysts and help standardise internal BA templates and review guidelines."
     ],
     keyContributions: [
-      "Coordinated long-term multi-tenant SaaS PWA delivery (Mobility Budget Management, ~2.5 years) and AI middleware discovery/Phase 1 (Asia Bulk Sacks).",
+      "Coordinated long-term multi-tenant SaaS PWA delivery (Mobility & Sustainability Platform, ~2.5 years) and AI middleware discovery/Phase 1 (AI-Powered Quotation Intelligence).",
       "Supported delayed projects with bottleneck analysis, task reprioritisation, and revised delivery coordination."
     ],
     highlights: ["8 Years Experience", "6–8 Peak Concurrent Projects", "~10–15 Junior BAs Mentored", "BA Practice Governance"]
@@ -1123,7 +1143,7 @@ export const experienceData: ExperienceItem[] = [
       "Coordinated QA/UAT feedback cycles, change request scoping, and ongoing enhancement prioritisation."
     ],
     keyContributions: [
-      "Managed ongoing enhancement phase functional discussions and client coordination for Drinkfinda (formerly Doozzy).",
+      "Managed ongoing enhancement phase functional discussions and client coordination for Multi-Seller Commerce Platform.",
       "Bridged business stakeholders, UI/UX, development, and QA contributors across web and mobile initiatives."
     ],
     highlights: ["Functional Design", "Client Communication", "UAT Coordination", "Cross-Team Alignment"]
@@ -1149,60 +1169,86 @@ export const experienceData: ExperienceItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "SYSTEM ANALYSIS & INTEGRATIONS",
-    description: "Working fluently with API concepts, integration requirements, and data-flow specifications alongside engineering teams.",
-    skills: [
-      { name: "REST API concepts", tags: ["Endpoints", "Payloads"] },
-      { name: "Third-party integration requirements", tags: ["Integrations", "Scope"] },
-      { name: "Request and response understanding", tags: ["JSON", "Status Flows"] },
-      { name: "Data-flow analysis", tags: ["Mapping", "Boundaries"] },
-      { name: "Functional integration validation", tags: ["Verification", "QA"] }
-    ]
+    number: "01",
+    category: "System Analysis & API Understanding",
+    description:
+      "Understanding system workflows, API concepts, endpoints, request/response structures, API documentation and functional API testing.",
+    icon: "Network",
+    tags: [
+      "System Workflows",
+      "API Concepts",
+      "Endpoints",
+      "Request / Response",
+      "API Documentation",
+      "API Testing",
+    ],
   },
   {
-    category: "DATA & BACKEND UNDERSTANDING",
-    description: "Understanding data structures, role-based access, and backend business rules to define clear functional logic.",
-    skills: [
-      { name: "Database concepts and relationships", tags: ["Entities", "Relations"] },
-      { name: "Data mapping and validation", tags: ["Rules", "Integrity"] },
-      { name: "Backend business workflows", tags: ["Logic", "Processing"] },
-      { name: "Admin panels and role-based access", tags: ["RBAC", "Permissions"] },
-      { name: "Data processing requirements", tags: ["Inputs", "Outputs"] }
-    ]
+    number: "02",
+    category: "Data & Backend Concepts",
+    description:
+      "Understanding database fundamentals, data relationships and how information flows between frontend, backend and database layers.",
+    icon: "Database",
+    tags: [
+      "Database Concepts",
+      "Tables & Fields",
+      "Data Relationships",
+      "Frontend to Backend",
+      "Data Flow",
+    ],
   },
   {
-    category: "CLOUD & DEPLOYMENT AWARENESS",
-    description: "Practical awareness of hosting environments, AWS services, and release steps for smooth go-live coordination.",
-    skills: [
-      { name: "AWS ecosystem awareness", tags: ["Cloud", "Hosting"] },
-      { name: "EC2, S3, RDS and CloudFront", tags: ["Compute", "Storage", "CDN"] },
-      { name: "SSL and domain configuration awareness", tags: ["DNS", "HTTPS"] },
-      { name: "Deployment environments", tags: ["Staging", "Production"] },
-      { name: "Release and go-live coordination", tags: ["Cutover", "Readiness"] }
-    ]
+    number: "03",
+    category: "Cloud & Deployment Operations",
+    description:
+      "Understanding cloud services and coordinating deployment, infrastructure monitoring, SSL requirements and email service operations.",
+    icon: "Cloud",
+    tags: [
+      "AWS Services",
+      "EC2",
+      "S3",
+      "RDS",
+      "CloudFront",
+      "Deployment Coordination",
+      "SSL Certificates",
+      "Server Monitoring",
+      "AWS SES",
+    ],
   },
   {
-    category: "AI & EMERGING TECHNOLOGIES",
-    description: "Applying AI-assisted workflows, document extraction concepts, and rule validation in business analysis and discovery.",
-    skills: [
-      { name: "AI-powered business workflows", tags: ["Automation", "Workflows"] },
-      { name: "LLM and API integration concepts", tags: ["Prompts", "APIs"] },
-      { name: "OCR and document processing", tags: ["Attachments", "Parsing"] },
-      { name: "AI-assisted data extraction", tags: ["Structured Data", "Enquiry"] },
-      { name: "Business-rule validation and automation", tags: ["Rules", "Standardisation"] }
-    ]
+    number: "04",
+    category: "AI Workflow Design & Implementation",
+    description:
+      "Designing and configuring AI-powered workflows, working with AI models and agents, refining prompts and validating AI-generated outputs against business rules.",
+    icon: "Sparkles",
+    tags: [
+      "Claude",
+      "AI Workflows",
+      "Prompt Engineering",
+      "OCR",
+      "AI Agents",
+      "AI API Integration",
+      "Output Validation",
+      "Business Rules",
+    ],
   },
   {
-    category: "DIGITAL PRODUCT PLATFORMS",
-    description: "Defining functional specifications and coordinating delivery across diverse digital product architectures.",
-    skills: [
-      { name: "SaaS and multi-tenant platforms", tags: ["Tenants", "Operations"] },
-      { name: "Progressive Web Applications", tags: ["PWA", "Cross-Device"] },
-      { name: "Web and mobile applications", tags: ["Web", "iOS", "Android"] },
-      { name: "Admin and user-facing platforms", tags: ["Portals", "Workflows"] },
-      { name: "Marketplaces and enterprise systems", tags: ["Multi-Seller", "Enterprise"] }
-    ]
-  }
+    number: "05",
+    category: "Digital Product Platforms",
+    description:
+      "Understanding digital product structures, platform capabilities, multi-tenant behaviour, responsive experiences and product development lifecycle.",
+    icon: "Layers",
+    tags: [
+      "SaaS",
+      "Multi-Tenant Systems",
+      "PWA",
+      "Web Applications",
+      "Android",
+      "iOS",
+      "Responsive Design",
+      "Product Lifecycle",
+    ],
+  },
 ];
 
 export const careerJourneyNodes: CareerNode[] = [
@@ -1260,51 +1306,35 @@ export const careerJourneyNodes: CareerNode[] = [
 export const galleryItems: GalleryItem[] = [
   {
     id: "g1",
-    title: "Mobility Budget Management Rules Engine",
+    title: "Mobility & Sustainability Platform Workflows",
     category: "Process",
     description: "Multi-tenant mobility and sustainability SaaS PWA functional workflow across ~2.5 years.",
-    imageUrl: "/images/project_fintech.jpg",
+    imageUrl: "/images/projects/mobility-sustainability-platform.jpg",
     aspect: "aspect-video"
   },
   {
     id: "g2",
-    title: "SpineCloud IQ AI Interface & SRS Specs",
-    category: "Wireframe",
-    description: "AI UI review alignment and multi-entity SRS/FRD documentation.",
-    imageUrl: "/images/project_ai.jpg",
-    aspect: "aspect-[4/3]"
-  },
-  {
-    id: "g3",
-    title: "Fadeout BA & Delivery Coordination Map",
-    category: "Dashboard",
-    description: "Cross-functional requirement tracking and client change request flow.",
-    imageUrl: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop",
-    aspect: "aspect-square"
-  },
-  {
-    id: "g4",
-    title: "Omzaira Project Recovery Framework",
-    category: "Architecture",
-    description: "Bottleneck diagnosis and task reprioritisation coordination workflow.",
-    imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop",
+    title: "AI-Powered Quotation Intelligence Flow",
+    category: "Process",
+    description: "Email & attachment intake, OCR/AI extraction, and business-rule validation diagram.",
+    imageUrl: "/images/projects/ai-quotation-workflow.svg",
     aspect: "aspect-video"
   },
   {
-    id: "g5",
-    title: "BA Practice & Governance Framework",
-    category: "Certificate",
-    description: "Documentation templates, review guidelines, and requirement quality standards.",
-    imageUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop",
-    aspect: "aspect-square"
+    id: "g3",
+    title: "Social Event Experience Delivery Map",
+    category: "Dashboard",
+    description: "Cross-functional requirement tracking and client change request flow.",
+    imageUrl: "/images/projects/social-event-experience.jpg",
+    aspect: "aspect-video"
   },
   {
-    id: "g6",
-    title: "ABS AI Middleware Quotation Flow",
-    category: "Process",
-    description: "Email & attachment intake, OCR/AI extraction, and business-rule validation diagram.",
-    imageUrl: "/images/abs-workflow-illustration.svg",
-    aspect: "aspect-[4/3]"
+    id: "g4",
+    title: "Enterprise Operations Recovery Framework",
+    category: "Architecture",
+    description: "Bottleneck diagnosis and task reprioritisation coordination workflow.",
+    imageUrl: "/images/projects/enterprise-operations-platform.jpg",
+    aspect: "aspect-video"
   }
 ];
 

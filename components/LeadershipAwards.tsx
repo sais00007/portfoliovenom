@@ -17,21 +17,20 @@ const iconMap = {
   Workflow,
 };
 
-const deliveryMetrics = [
+const experienceSummaries = [
   {
-    value: "6–8",
-    label: "CONCURRENT PROJECTS AT PEAK",
-    detail: "Coordinated across discovery, build, and UAT",
+    title: "Concurrent Projects at Peak",
+    description: "Coordinated delivery across 6 to 8 concurrent projects.",
   },
   {
-    value: "~5–6",
-    label: "TEAM MEMBERS PER PROJECT",
-    detail: "Cross-functional BA, UI/UX, dev, and QA sync",
+    title: "Cross-functional Team Coordination",
+    description:
+      "Worked with approximately 5 to 6 team members per project across business analysis, UI/UX, development and QA.",
   },
   {
-    value: "~10–15",
-    label: "JUNIOR BAS MENTORED",
-    detail: "Documentation reviews and functional guidance",
+    title: "Junior BA Mentoring",
+    description:
+      "Mentored approximately 10 to 15 junior business analysts through documentation reviews and functional guidance.",
   },
 ];
 
@@ -76,24 +75,22 @@ export default function LeadershipAwards() {
           </div>
         </div>
 
-        {/* Scannable Verified Delivery Scale Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {deliveryMetrics.map((metric) => (
+        {/* Word-Led Experience Summary Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-stretch">
+          {experienceSummaries.map((summary) => (
             <div
-              key={metric.label}
-              className="p-5 sm:p-6 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-venom-cyan/35 shadow-xl flex items-center gap-4"
+              key={summary.title}
+              className="p-6 sm:p-7 rounded-2xl bg-card-dark/95 backdrop-blur-xl border border-venom-cyan/35 shadow-xl flex flex-col justify-start space-y-3 h-full"
             >
-              <div className="font-display text-4xl sm:text-5xl text-venom-cyan font-extrabold tracking-tight leading-none shrink-0">
-                {metric.value}
+              <div className="flex items-start gap-2.5">
+                <span className="w-2 h-2 rounded-sm bg-venom-cyan shrink-0 mt-2" />
+                <h3 className="font-display text-xl sm:text-2xl text-symbiote-white font-bold tracking-wide leading-tight">
+                  {summary.title}
+                </h3>
               </div>
-              <div className="space-y-0.5 min-w-0">
-                <div className="font-mono text-[11px] font-bold text-symbiote-white uppercase tracking-wider">
-                  {metric.label}
-                </div>
-                <p className="font-sans text-xs text-text-secondary leading-snug">
-                  {metric.detail}
-                </p>
-              </div>
+              <p className="font-sans text-sm text-text-secondary leading-relaxed">
+                {summary.description}
+              </p>
             </div>
           ))}
         </div>

@@ -1,4 +1,8 @@
 import { createHash } from "crypto";
+import dns from "node:dns";
+import https from "node:https";
+
+dns.setDefaultResultOrder("ipv4first");
 
 export interface ContactPayload {
   name: string;
@@ -215,6 +219,133 @@ export class UpstashRedisStore implements PersistentRateStore {
   }
 }
 
+export class InMemoryRateStore implements PersistentRateStore {
+  private readonly store = new Map<string, { value: string; expiresAt: number }>();
+
+  private getValid(key: string) {
+    const entry = this.store.get(key);
+    if (!entry) return undefined;
+    if (Date.now() > entry.expiresAt) {
+      this.store.delete(key);
+      return undefined;
+    }
+    return entry;
+  }
+
+  async incrWithExpiry(key: string, ttlSeconds: number): Promise<number> {
+    const existing = this.getValid(key);
+    if (existing) {
+      const next = (Number(existing.value) || 0) + 1;
+      existing.value = String(next);
+      return next;
+    }
+    this.store.set(key, {
+      value: "1",
+      expiresAt: Date.now() + ttlSeconds * 1000,
+    });
+    return 1;
+  }
+
+  async getCount(key: string): Promise<number> {
+    const existing = this.getValid(key);
+    return existing ? Number(existing.value) || 0 : 0;
+  }
+
+  async setNxWithExpiry(
+    key: string,
+    value: string,
+    ttlSeconds: number
+  ): Promise<boolean> {
+    if (this.getValid(key)) {
+      return false;
+    }
+    this.store.set(key, {
+      value,
+      expiresAt: Date.now() + ttlSeconds * 1000,
+    });
+    return true;
+  }
+}
+
+const fallbackMemoryStore = new InMemoryRateStore();
+
+/**
+ * Forces IPv4 (`family: 4`) on HTTPS requests so environments with broken
+ * IPv6 routing (e.g. Windows Undici ConnectTimeoutError) reach Resend/Upstash reliably.
+ */
+export async function ipv4Fetch(
+  input: RequestInfo | URL,
+  init?: RequestInit
+): Promise<Response> {
+  const urlStr = typeof input === "string" ? input : input.toString();
+  const parsed = new URL(urlStr);
+  if (parsed.protocol !== "https:") {
+    return fetch(input, init);
+  }
+
+  const headersObj: Record<string, string> = {};
+  if (init?.headers) {
+    const normalized = new Headers(init.headers);
+    normalized.forEach((value, key) => {
+      headersObj[key] = value;
+    });
+  }
+
+  const bodyStr =
+    typeof init?.body === "string"
+      ? init.body
+      : init?.body
+      ? String(init.body)
+      : undefined;
+
+  if (bodyStr !== undefined && !headersObj["content-length"]) {
+    headersObj["content-length"] = String(Buffer.byteLength(bodyStr));
+  }
+
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || 443,
+        path: parsed.pathname + parsed.search,
+        method: init?.method || "GET",
+        family: 4,
+        timeout: 12000,
+        headers: headersObj,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk) => chunks.push(chunk));
+        res.on("end", () => {
+          const responseHeaders = new Headers();
+          for (const [k, v] of Object.entries(res.headers)) {
+            if (Array.isArray(v)) {
+              v.forEach((item) => responseHeaders.append(k, item));
+            } else if (typeof v === "string") {
+              responseHeaders.set(k, v);
+            }
+          }
+          resolve(
+            new Response(Buffer.concat(chunks), {
+              status: res.statusCode || 500,
+              headers: responseHeaders,
+            })
+          );
+        });
+      }
+    );
+
+    req.on("timeout", () => {
+      req.destroy(new Error("Upstream HTTPS request timed out."));
+    });
+    req.on("error", reject);
+    if (bodyStr !== undefined) {
+      req.write(bodyStr);
+    }
+    req.end();
+  });
+}
+
 export async function verifyTurnstileToken(
   token: string,
   secret: string,
@@ -354,42 +485,38 @@ export async function processContactSubmission(params: {
   now?: Date;
 }): Promise<ContactHandlerResult> {
   const config = params.config ?? loadContactConfig();
-  const fetchFn = params.fetchFn ?? fetch;
+  const fetchFn = params.fetchFn ?? ipv4Fetch;
   const now = params.now ?? new Date();
 
   const clientIp = getTrustedClientIp(params.headers, config);
   const ipHash = sha256Short(clientIp);
 
-  // 1. Fail closed if required security / delivery credentials are absent
-  const missingVars: string[] = [];
+  // 1. Fail closed if required Resend delivery credentials are absent
   if (!config.resendApiKey || PLACEHOLDER_KEYS.has(config.resendApiKey)) {
-    missingVars.push("RESEND_API_KEY");
-  }
-  if (!params.store && (!config.upstashUrl || !config.upstashToken)) {
-    missingVars.push("UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN");
-  }
-  if (!config.turnstileSecret) {
-    missingVars.push("TURNSTILE_SECRET_KEY");
-  }
-
-  if (missingVars.length > 0) {
     logSecurityEvent("error", "contact.misconfigured", {
       ipHash,
-      missing: missingVars.join(", "),
+      missing: "RESEND_API_KEY",
     });
     return {
       status: 503,
       body: {
         code: "SERVICE_UNAVAILABLE",
         error:
-          "Email verification service is temporarily unavailable. Please reach out directly via email or LinkedIn.",
+          "Email delivery service is temporarily unavailable. Please reach out directly via email or LinkedIn.",
       },
     };
   }
 
+  const hasUpstash = Boolean(config.upstashUrl && config.upstashToken);
+  if (!params.store && !hasUpstash) {
+    logSecurityEvent("warn", "contact.upstash_fallback_memory", { ipHash });
+  }
+
   const store =
     params.store ??
-    new UpstashRedisStore(config.upstashUrl!, config.upstashToken!, fetchFn);
+    (hasUpstash
+      ? new UpstashRedisStore(config.upstashUrl!, config.upstashToken!, fetchFn)
+      : fallbackMemoryStore);
 
   // 2. Validate payload structure & field bounds first
   const validated = validateContactFields(params.rawBody);
@@ -480,70 +607,74 @@ export async function processContactSubmission(params: {
     };
   }
 
-  // 5. Cloudflare Turnstile requirement, anti-replay, and Siteverify validation
-  if (!turnstileToken) {
-    logSecurityEvent("warn", "contact.turnstile_failed", {
-      ipHash,
-      reason: "missing_token",
-    });
-    return {
-      status: 400,
-      body: {
-        code: "VERIFICATION_FAILED",
-        error: "Please complete the human verification check before sending.",
-      },
-    };
-  }
-
-  try {
-    const tokenKey = `contact:ts:${sha256Short(turnstileToken)}`;
-    const freshToken = await store.setNxWithExpiry(tokenKey, "used", 600);
-    if (!freshToken) {
+  // 5. Cloudflare Turnstile requirement, anti-replay, and Siteverify validation (when configured)
+  if (!config.turnstileSecret) {
+    logSecurityEvent("warn", "contact.turnstile_unconfigured", { ipHash });
+  } else {
+    if (!turnstileToken) {
       logSecurityEvent("warn", "contact.turnstile_failed", {
         ipHash,
-        reason: "replayed_token",
+        reason: "missing_token",
       });
       return {
         status: 400,
         body: {
           code: "VERIFICATION_FAILED",
-          error: "Verification expired or already used. Please verify again and retry.",
+          error: "Please complete the human verification check before sending.",
         },
       };
     }
-  } catch (err) {
-    logSecurityEvent("error", "contact.rate_store_error", {
-      ipHash,
-      reason: err instanceof Error ? err.message : "unknown",
-    });
-    return {
-      status: 503,
-      body: {
-        code: "SERVICE_UNAVAILABLE",
-        error: "Verification service is temporarily unavailable. Please try again shortly.",
-      },
-    };
-  }
 
-  const tsResult = await verifyTurnstileToken(
-    turnstileToken,
-    config.turnstileSecret!,
-    clientIp,
-    fetchFn
-  ).catch(() => ({ ok: false, errorCodes: ["network-error"] }));
+    try {
+      const tokenKey = `contact:ts:${sha256Short(turnstileToken)}`;
+      const freshToken = await store.setNxWithExpiry(tokenKey, "used", 600);
+      if (!freshToken) {
+        logSecurityEvent("warn", "contact.turnstile_failed", {
+          ipHash,
+          reason: "replayed_token",
+        });
+        return {
+          status: 400,
+          body: {
+            code: "VERIFICATION_FAILED",
+            error: "Verification expired or already used. Please verify again and retry.",
+          },
+        };
+      }
+    } catch (err) {
+      logSecurityEvent("error", "contact.rate_store_error", {
+        ipHash,
+        reason: err instanceof Error ? err.message : "unknown",
+      });
+      return {
+        status: 503,
+        body: {
+          code: "SERVICE_UNAVAILABLE",
+          error: "Verification service is temporarily unavailable. Please try again shortly.",
+        },
+      };
+    }
 
-  if (!tsResult.ok) {
-    logSecurityEvent("warn", "contact.turnstile_failed", {
-      ipHash,
-      reason: (tsResult.errorCodes || ["invalid"]).join(","),
-    });
-    return {
-      status: 400,
-      body: {
-        code: "VERIFICATION_FAILED",
-        error: "Human verification failed or expired. Please complete the check again.",
-      },
-    };
+    const tsResult = await verifyTurnstileToken(
+      turnstileToken,
+      config.turnstileSecret,
+      clientIp,
+      fetchFn
+    ).catch(() => ({ ok: false, errorCodes: ["network-error"] }));
+
+    if (!tsResult.ok) {
+      logSecurityEvent("warn", "contact.turnstile_failed", {
+        ipHash,
+        reason: (tsResult.errorCodes || ["invalid"]).join(","),
+      });
+      return {
+        status: 400,
+        body: {
+          code: "VERIFICATION_FAILED",
+          error: "Human verification failed or expired. Please complete the check again.",
+        },
+      };
+    }
   }
 
   // 6. Duplicate submission & idempotency protection
